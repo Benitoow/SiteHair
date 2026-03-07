@@ -4,354 +4,343 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#FF6F00">
+    <meta name="theme-color" content="#7B6548">
     <link rel="icon" type="image/svg+xml" href="svg/logo.svg">
-    <meta name="description" content="Galerie photos - Aux P'tits Soins Coiffure, Prothésiste Capillaire, Onco-coiffure à Valmondois 95">
+
+    <!-- SEO -->
+    <meta name="description" content="Galerie photos du salon Aux P'tits Soins Coiffure à Valmondois. Découvrez nos réalisations coiffure, prothèses capillaires, turbans et produits professionnels.">
     <meta name="author" content="Aux P'tits Soins Coiffure">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://auxptitssoinscoiffure.fr/galerie.html">
-    
-    <!-- Open Graph / Facebook -->
+    <link rel="canonical" href="https://auxptitsoinscoiffure.fr/galerie.html">
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://auxptitssoinscoiffure.fr/galerie.html">
-    <meta property="og:title" content="Galerie | Aux P'tits Soins Coiffure | Valmondois 95">
-    <meta property="og:description" content="Découvrez nos réalisations, notre salon et nos produits de qualité - Prothésiste Capillaire et Onco-coiffure">
-    <meta property="og:image" content="https://auxptitssoinscoiffure.fr/images/salon.jpg">
+    <meta property="og:url" content="https://auxptitsoinscoiffure.fr/galerie.html">
+    <meta property="og:title" content="Galerie | Aux P'tits Soins Coiffure | Valmondois">
+    <meta property="og:description" content="Découvrez nos réalisations coiffure, prothèses capillaires et produits professionnels — Prothésiste Capillaire et Onco-coiffure à Valmondois.">
+    <meta property="og:image" content="https://auxptitsoinscoiffure.fr/images/salon.jpg">
     <meta property="og:locale" content="fr_FR">
-    
-    <!-- Preconnect pour performances -->
+
+    <title>Galerie | Aux P'tits Soins Coiffure — Valmondois</title>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <!-- CSS -->
     <link rel="stylesheet" href="styles/global.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- AOS - Animate on Scroll -->
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    
-    <!-- GLightbox - Galerie lightbox -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
-    
-    <title>Galerie | Aux P'tits Soins Coiffure | Valmondois 95</title>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: #FAFAF7; color: #2B2724; }
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: #fff; }
+    </style>
 </head>
-<body style="background: #fafafa;">
+
+<body>
+    <!-- Skip to content -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <!-- Header -->
-    <header class="bg-white fixed top-0 left-0 right-0 z-50 shadow-md" role="banner">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-bold text-gray-800 hover:text-orange-500 transition-colors">Aux P'tits Soins Coiffure</a>
+    <header class="header" role="banner">
+        <div class="container header-inner">
+            <a href="index.html" class="header-logo">Aux P'tits Soins</a>
             <nav role="navigation" aria-label="Navigation principale">
-                <ul class="desktop-nav flex gap-6">
-                    <li><a href="index.html#accueil" class="text-gray-700 hover:text-orange-500 transition-colors">Accueil</a></li>
-                    <li><a href="index.html#onco-coiffure" class="text-gray-700 hover:text-orange-500 transition-colors">Onco-Coiffure</a></li>
-                    <li><a href="index.html#prestations" class="text-gray-700 hover:text-orange-500 transition-colors">Prestations</a></li>
-                    <li><a href="galerie.html" class="text-orange-500 font-semibold">Galerie</a></li>
-                    <li><a href="index.html#contact" class="text-gray-700 hover:text-orange-500 transition-colors">Contact</a></li>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="index.html#protheses">Prothèses</a></li>
+                    <li><a href="index.html#prestations">Prestations</a></li>
+                    <li><a href="galerie.html" class="nav-link--active">Galerie</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
                 </ul>
-                <!-- Menu burger mobile -->
-                <div class="burger" onclick="toggleMobileMenu()" aria-label="Menu" role="button" tabindex="0">
-                    <span></span><span></span><span></span>
-                </div>
             </nav>
-            <div class="mobile-menu" id="mobileMenu">
-                <a href="index.html#accueil">Accueil</a>
-                <a href="index.html#onco-coiffure">Onco-Coiffure</a>
-                <a href="index.html#prestations">Prestations</a>
-                <a href="galerie.html">Galerie</a>
-                <a href="index.html#contact">Contact</a>
-            </div>
+            <a href="tel:0682686343" class="nav-cta" aria-label="Appeler le salon">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span>06 82 68 63 43</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menu mobile">
+            <a href="index.html#accueil" class="mobile-link">Accueil</a>
+            <a href="index.html#protheses" class="mobile-link">Prothèses Capillaires</a>
+            <a href="index.html#prestations" class="mobile-link">Prestations</a>
+            <a href="galerie.html" class="mobile-link">Galerie</a>
+            <a href="index.html#contact" class="mobile-link">Contact</a>
+            <a href="tel:0682686343" class="mobile-link mobile-link--cta">Appeler le salon</a>
         </div>
     </header>
 
-    <!-- Boutons flottants de contact -->
+    <!-- Floating contact -->
     <div class="floating-contact">
-        <a href="tel:0682686343" class="floating-btn phone" aria-label="Appeler le salon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <a href="tel:0682686343" class="floating-btn floating-btn--phone" aria-label="Appeler le salon">
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         </a>
-        <a href="mailto:onco.coiffure@orange.fr" class="floating-btn email" aria-label="Envoyer un email">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <a href="mailto:onco.coiffure@orange.fr" class="floating-btn floating-btn--email" aria-label="Envoyer un email">
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         </a>
     </div>
 
-    <main class="pt-24" role="main">
-        <!-- Hero -->
-        <section class="text-center py-12 bg-gradient-to-b from-orange-50 to-gray-50">
-            <h1 class="text-5xl font-bold text-orange-500 mb-4" data-aos="fade-down">Notre Galerie</h1>
-            <p class="text-xl text-gray-600 max-w-2xl mx-auto" data-aos="fade-up">Découvrez nos réalisations, notre salon et nos produits de qualité</p>
-            <p class="text-gray-500 mt-4" data-aos="fade-up" data-aos-delay="100">💡 Cliquez sur une image pour l'agrandir</p>
-        </section>
+    <main id="main-content" role="main">
 
-        <!-- Navigation rapide galerie -->
-        <nav class="sticky top-16 z-40 bg-transparent py-4" data-aos="fade-down">
-            <div class="max-w-6xl mx-auto px-4">
-                <ul class="flex flex-wrap justify-center gap-4 text-sm">
-                    <li><a href="#salon" class="px-4 py-2 rounded-full bg-orange-100 text-orange-600 hover:bg-orange-200 transition-colors">🏠 Salon</a></li>
-                    <li><a href="#realisations" class="px-4 py-2 rounded-full bg-orange-100 text-orange-600 hover:bg-orange-200 transition-colors">✨ Réalisations</a></li>
-                    <li><a href="#onco" class="px-4 py-2 rounded-full bg-orange-100 text-orange-600 hover:bg-orange-200 transition-colors">💗 Onco-Coiffure</a></li>
-                    <li><a href="#produits" class="px-4 py-2 rounded-full bg-orange-100 text-orange-600 hover:bg-orange-200 transition-colors">🧴 Produits</a></li>
-                </ul>
+    <!-- ════════════════════════════════════════ -->
+    <!-- GALLERY HERO                             -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1 class="gallery-hero-title">Notre Galerie</h1>
+            <p class="gallery-hero-text">Découvrez nos réalisations, notre salon et nos produits de qualité</p>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- GALLERY NAV                              -->
+    <!-- ════════════════════════════════════════ -->
+    <nav class="gallery-nav" aria-label="Catégories de la galerie">
+        <div class="container">
+            <ul class="gallery-nav-list">
+                <li><a href="#salon" class="gallery-nav-link">Salon</a></li>
+                <li><a href="#realisations" class="gallery-nav-link">Réalisations</a></li>
+                <li><a href="#onco" class="gallery-nav-link">Onco-Coiffure</a></li>
+                <li><a href="#produits" class="gallery-nav-link">Produits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- SALON                                    -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="salon" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Notre Salon</h2>
+                <p class="section-subtitle">Un espace chaleureux et intimiste à Valmondois</p>
             </div>
-        </nav>
-
-        <!-- Section Salon -->
-        <section id="salon" class="py-16 px-4">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-3xl font-bold text-orange-500 text-center mb-2" data-aos="fade-up">🏠 Notre Salon</h2>
-                <p class="text-center text-gray-600 mb-10" data-aos="fade-up">Un espace chaleureux et intimiste à Valmondois</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 place-items-center">
-                    <a href="images/salon.jpg" class="glightbox gallery-item" data-gallery="salon" data-aos="fade-up" data-aos-delay="100">
-                        <img src="images/salon.jpg" alt="Intérieur du salon de coiffure Aux P'tits Soins Coiffure à Valmondois" class="w-full h-64 object-cover">
-                        <div class="overlay">
-                            <p class="font-semibold">Notre espace accueil</p>
-                        </div>
-                    </a>
-                    <a href="images/img-salon-1.webp" class="glightbox gallery-item" data-gallery="salon" data-aos="fade-up" data-aos-delay="200">
-                        <img src="images/img-salon-1.webp" alt="Salon de coiffure intimiste et convivial Valmondois 95" class="w-full h-64 object-cover">
-                        <div class="overlay">
-                            <p class="font-semibold">Ambiance chaleureuse</p>
-                        </div>
-                    </a>
-                </div>
+            <div class="gallery-grid gallery-grid--2">
+                <figure class="gallery-card">
+                    <img src="images/salon.jpg" alt="Intérieur du salon de coiffure Aux P'tits Soins Coiffure à Valmondois" loading="lazy" width="800" height="600">
+                    <figcaption class="gallery-card-caption">Notre espace accueil</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <img src="images/img-salon-1.webp" alt="Salon de coiffure intimiste et convivial à Valmondois" loading="lazy" width="800" height="600">
+                    <figcaption class="gallery-card-caption">Ambiance chaleureuse</figcaption>
+                </figure>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Section Réalisations -->
-        <section id="realisations" class="py-16 px-4 bg-gradient-to-b from-orange-50 to-white">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-3xl font-bold text-orange-500 text-center mb-2" data-aos="fade-up">✨ Nos Réalisations</h2>
-                <p class="text-center text-gray-600 mb-10" data-aos="fade-up">Couleurs, coupes et transformations par Sandrine et Nathalie</p>
-                
-                <!-- Avant / Après - Mise en avant -->
-                <div class="mb-16" data-aos="fade-up">
-                    <h3 class="text-2xl font-semibold text-gray-700 text-center mb-6">🔄 Avant / Après</h3>
-                    <div class="max-w-4xl mx-auto">
-                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
-                            <div class="grid grid-cols-2">
-                                <a href="images/Avant balayage 2 tons, patine et soin à la kératine.jpg" class="glightbox relative group" data-gallery="avant-apres" data-glightbox="title: Avant - Balayage 2 tons">
-                                    <div class="absolute top-4 left-4 bg-gray-800 text-white px-4 py-2 rounded-full text-sm font-semibold z-10">AVANT</div>
-                                    <img src="images/Avant balayage 2 tons, patine et soin à la kératine.jpg" alt="Avant transformation balayage" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500">
-                                </a>
-                                <a href="images/après  balayage 2 tons, patine et soin à la kératine.jpg" class="glightbox relative group" data-gallery="avant-apres" data-glightbox="title: Après - Balayage 2 tons, patine et kératine">
-                                    <div class="absolute top-4 right-4 bg-orange-500 text-white px-4 py-2 rounded-full text-sm font-semibold z-10">APRÈS</div>
-                                    <img src="images/après  balayage 2 tons, patine et soin à la kératine.jpg" alt="Après transformation balayage 2 tons patine kératine" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500">
-                                </a>
-                            </div>
-                            <div class="p-4 text-center bg-gradient-to-r from-orange-50 to-orange-100">
-                                <p class="text-gray-800 font-semibold">Balayage 2 tons, patine et soin à la kératine</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- ════════════════════════════════════════ -->
+    <!-- RÉALISATIONS                             -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="realisations" class="section section--warm">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nos Réalisations</h2>
+                <p class="section-subtitle">Couleurs, coupes et transformations par Sandrine et Nathalie</p>
+            </div>
 
-                <!-- Grille Couleurs & Coupes -->
-                <div data-aos="fade-up">
-                    <h3 class="text-2xl font-semibold text-gray-700 text-center mb-6">🎨 Couleurs & Coupes</h3>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <a href="images/Couleur douce et balayage 1.jpg" class="glightbox gallery-item aspect-square" data-gallery="couleurs" data-glightbox="title: Couleur douce et balayage">
-                            <img src="images/Couleur douce et balayage 1.jpg" alt="Couleur douce et balayage naturel" class="w-full h-full object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold text-sm">Couleur douce</p>
-                            </div>
-                        </a>
-                        <a href="images/Couleur douce et balayage 2.jpg" class="glightbox gallery-item aspect-square" data-gallery="couleurs" data-glightbox="title: Balayage naturel lumineux">
-                            <img src="images/Couleur douce et balayage 2.jpg" alt="Balayage naturel lumineux" class="w-full h-full object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold text-sm">Balayage naturel</p>
-                            </div>
-                        </a>
-                        <a href="images/platine et patine gris perle sur une coupe structurée 1.jpg" class="glightbox gallery-item aspect-square" data-gallery="couleurs" data-glightbox="title: Platine et patine gris perle">
-                            <img src="images/platine et patine gris perle sur une coupe structurée 1.jpg" alt="Coloration platine gris perle" class="w-full h-full object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold text-sm">Platine gris perle</p>
-                            </div>
-                        </a>
-                        <a href="images/platine et patine gris perle sur une coupe structurée.jpg" class="glightbox gallery-item aspect-square" data-gallery="couleurs" data-glightbox="title: Coupe structurée gris perle">
-                            <img src="images/platine et patine gris perle sur une coupe structurée.jpg" alt="Coupe structurée gris perle" class="w-full h-full object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold text-sm">Coupe structurée</p>
-                            </div>
-                        </a>
+            <!-- Avant / Après -->
+            <div class="gallery-before-after">
+                <h3 class="gallery-category-title">Avant / Après</h3>
+                <div class="before-after-card">
+                    <div class="before-after-grid">
+                        <figure class="before-after-item">
+                            <span class="before-after-badge before-after-badge--before">Avant</span>
+                            <img src="images/Avant balayage 2 tons, patine et soin à la kératine.jpg" alt="Avant transformation balayage" loading="lazy" width="800" height="600">
+                        </figure>
+                        <figure class="before-after-item">
+                            <span class="before-after-badge before-after-badge--after">Après</span>
+                            <img src="images/après  balayage 2 tons, patine et soin à la kératine.jpg" alt="Après transformation balayage 2 tons patine kératine" loading="lazy" width="800" height="600">
+                        </figure>
                     </div>
+                    <p class="before-after-caption">Balayage 2 tons, patine et soin à la kératine</p>
                 </div>
             </div>
-        </section>
 
-        <!-- Section Onco-Coiffure -->
-        <section id="onco" class="py-16 px-4">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-3xl font-bold text-orange-500 text-center mb-2" data-aos="fade-up">💗 Onco-Coiffure & Prothésiste Capillaire</h2>
-                <p class="text-center text-gray-600 mb-10" data-aos="fade-up">Accompagnement personnalisé et solutions de qualité</p>
-                
-                <!-- Badges certifications -->
-                <div class="flex flex-wrap justify-center gap-6 mb-12" data-aos="fade-up">
-                    <div class="certification-badge flex items-center gap-3">
-                        <img src="images/Logo_Institut_national_du_cancer.svg.png" alt="Certifié INCa" class="h-12 object-contain">
-                        <span class="font-semibold text-gray-700">Certifié INCa</span>
-                    </div>
-                    <div class="certification-badge flex items-center gap-3">
-                        <img src="images/Aide-financiere-Securite-sociale.jpg" alt="Agréé CPAM" class="h-12 object-contain">
-                        <span class="font-semibold text-gray-700">Agréé CPAM</span>
+            <!-- Couleurs & Coupes -->
+            <div class="gallery-category">
+                <h3 class="gallery-category-title">Couleurs &amp; Coupes</h3>
+                <div class="gallery-grid gallery-grid--4">
+                    <figure class="gallery-card gallery-card--square">
+                        <img src="images/Couleur douce et balayage 1.jpg" alt="Couleur douce et balayage naturel" loading="lazy" width="600" height="600">
+                        <figcaption class="gallery-card-caption">Couleur douce</figcaption>
+                    </figure>
+                    <figure class="gallery-card gallery-card--square">
+                        <img src="images/Couleur douce et balayage 2.jpg" alt="Balayage naturel lumineux" loading="lazy" width="600" height="600">
+                        <figcaption class="gallery-card-caption">Balayage naturel</figcaption>
+                    </figure>
+                    <figure class="gallery-card gallery-card--square">
+                        <img src="images/platine et patine gris perle sur une coupe structurée 1.jpg" alt="Coloration platine gris perle" loading="lazy" width="600" height="600">
+                        <figcaption class="gallery-card-caption">Platine gris perle</figcaption>
+                    </figure>
+                    <figure class="gallery-card gallery-card--square">
+                        <img src="images/platine et patine gris perle sur une coupe structurée.jpg" alt="Coupe structurée gris perle" loading="lazy" width="600" height="600">
+                        <figcaption class="gallery-card-caption">Coupe structurée</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- ONCO-COIFFURE                            -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="onco" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Onco-Coiffure &amp; Prothésiste Capillaire</h2>
+                <p class="section-subtitle">Accompagnement personnalisé et solutions de qualité</p>
+            </div>
+
+            <!-- Certifications -->
+            <div class="gallery-badges">
+                <div class="trust-badge">
+                    <img src="images/Logo_Institut_national_du_cancer.svg.png" alt="Certifié par l'Institut National du Cancer" class="trust-badge-img" width="48" height="48" loading="lazy">
+                    <div>
+                        <p class="trust-badge-title">Certifié INCa</p>
+                        <p class="trust-badge-text">Institut National du Cancer</p>
                     </div>
                 </div>
-                
-                <!-- Prothèses capillaires -->
-                <div class="mb-12">
-                    <h3 class="text-2xl font-semibold text-gray-700 text-center mb-6" data-aos="fade-up">👩‍🦰 Prothèses Capillaires</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                        <a href="images/Prothèse capillaire cheveux naturels.jpg" class="glightbox gallery-item" data-gallery="onco" data-glightbox="title: Prothèse capillaire cheveux naturels - Agréé CPAM" data-aos="fade-up" data-aos-delay="100">
-                            <img src="images/Prothèse capillaire cheveux naturels.jpg" alt="Prothèse capillaire en cheveux naturels agréée CPAM" class="w-full h-72 object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold">Prothèse cheveux naturels</p>
-                                <p class="text-sm text-orange-300">Agréé CPAM</p>
-                            </div>
-                        </a>
-                        <a href="images/onco.jpg" class="glightbox gallery-item" data-gallery="onco" data-glightbox="title: Notre collection de prothèses capillaires" data-aos="fade-up" data-aos-delay="200">
-                            <img src="images/onco.jpg" alt="Collection de prothèses capillaires certifié INCa" class="w-full h-72 object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold">Notre collection</p>
-                                <p class="text-sm text-orange-300">Certifié INCa</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Collection de Turbans -->
-                <div>
-                    <h3 class="text-2xl font-semibold text-gray-700 text-center mb-6" data-aos="fade-up">🧕 Collection de Turbans</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <a href="images/Collection hiver de turbans 1.jpg" class="glightbox gallery-item" data-gallery="turbans" data-glightbox="title: Turban élégant - Collection Hiver" data-aos="fade-up" data-aos-delay="100">
-                            <img src="images/Collection hiver de turbans 1.jpg" alt="Turban élégant collection hiver" class="w-full h-72 object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold">Turban élégant</p>
-                            </div>
-                        </a>
-                        <a href="images/Collection hiver de turbans 2.jpg" class="glightbox gallery-item" data-gallery="turbans" data-glightbox="title: Turban coloré tendance" data-aos="fade-up" data-aos-delay="200">
-                            <img src="images/Collection hiver de turbans 2.jpg" alt="Turban coloré tendance" class="w-full h-72 object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold">Turban coloré</p>
-                            </div>
-                        </a>
-                        <a href="images/Collection hiver de turbans 3 (Banner).jpg" class="glightbox gallery-item" data-gallery="turbans" data-glightbox="title: Sélection complète de turbans" data-aos="fade-up" data-aos-delay="300">
-                            <img src="images/Collection hiver de turbans 3 (Banner).jpg" alt="Sélection complète de turbans" class="w-full h-72 object-cover">
-                            <div class="overlay">
-                                <p class="font-semibold">Notre sélection</p>
-                            </div>
-                        </a>
+                <div class="trust-badge">
+                    <img src="images/Aide-financiere-Securite-sociale.jpg" alt="Agréé CPAM Sécurité sociale" class="trust-badge-img" width="48" height="48" loading="lazy">
+                    <div>
+                        <p class="trust-badge-title">Agréé CPAM</p>
+                        <p class="trust-badge-text">Sécurité sociale</p>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- Section Produits -->
-        <section id="produits" class="py-16 px-4 bg-gradient-to-b from-blue-50 to-white">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-3xl font-bold text-orange-500 text-center mb-2" data-aos="fade-up">🧴 Nos Produits</h2>
-                <p class="text-center text-gray-600 mb-10" data-aos="fade-up">Des soins professionnels de qualité</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                    <a href="images/produit.jpg" class="glightbox gallery-item" data-gallery="produits" data-glightbox="title: Produits professionnels de coiffure" data-aos="fade-up" data-aos-delay="100">
-                        <img src="images/produit.jpg" alt="Produits professionnels de coiffure" class="w-full h-64 object-cover">
-                        <div class="overlay">
-                            <p class="font-semibold">Produits professionnels</p>
-                        </div>
-                    </a>
-                    <a href="images/produit2.jpg" class="glightbox gallery-item" data-gallery="produits" data-glightbox="title: Gamme de soins capillaires" data-aos="fade-up" data-aos-delay="200">
-                        <img src="images/produit2.jpg" alt="Gamme de soins capillaires professionnels" class="w-full h-64 object-cover">
-                        <div class="overlay">
-                            <p class="font-semibold">Gamme de soins</p>
-                        </div>
-                    </a>
+            <!-- Prothèses -->
+            <div class="gallery-category">
+                <h3 class="gallery-category-title">Prothèses Capillaires</h3>
+                <div class="gallery-grid gallery-grid--2">
+                    <figure class="gallery-card">
+                        <img src="images/Prothèse capillaire cheveux naturels.jpg" alt="Prothèse capillaire en cheveux naturels agréée CPAM" loading="lazy" width="800" height="600">
+                        <figcaption class="gallery-card-caption">Prothèse cheveux naturels — Agréé CPAM</figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <img src="images/onco.jpg" alt="Collection de prothèses capillaires certifié INCa" loading="lazy" width="800" height="600">
+                        <figcaption class="gallery-card-caption">Notre collection — Certifié INCa</figcaption>
+                    </figure>
                 </div>
             </div>
-        </section>
 
-        <!-- Call to Action -->
-        <section class="py-16 px-4 bg-gradient-to-r from-orange-500 to-orange-400 text-center" data-aos="fade-up">
-            <h2 class="text-3xl font-bold text-white mb-4">Envie d'une nouvelle coiffure ?</h2>
-            <p class="text-xl text-white/90 mb-8">Prenez rendez-vous avec Sandrine et Nathalie</p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="tel:0682686343" class="inline-flex items-center gap-2 bg-white text-orange-500 font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all">
-                    📞 06.82.68.63.43
-                </a>
-                <a href="index.html#contact" class="inline-flex items-center gap-2 bg-orange-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all border-2 border-white/30">
-                    ✉️ Nous contacter
-                </a>
+            <!-- Turbans -->
+            <div class="gallery-category">
+                <h3 class="gallery-category-title">Collection de Turbans</h3>
+                <div class="gallery-grid gallery-grid--3">
+                    <figure class="gallery-card">
+                        <img src="images/Collection hiver de turbans 1.jpg" alt="Turban élégant collection hiver" loading="lazy" width="800" height="600">
+                        <figcaption class="gallery-card-caption">Turban élégant</figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <img src="images/Collection hiver de turbans 2.jpg" alt="Turban coloré tendance" loading="lazy" width="800" height="600">
+                        <figcaption class="gallery-card-caption">Turban coloré</figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <img src="images/Collection hiver de turbans 3 (Banner).jpg" alt="Sélection complète de turbans" loading="lazy" width="800" height="600">
+                        <figcaption class="gallery-card-caption">Notre sélection</figcaption>
+                    </figure>
+                </div>
             </div>
-        </section>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PRODUITS                                 -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="produits" class="section section--warm">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nos Produits</h2>
+                <p class="section-subtitle">Des soins professionnels de qualité</p>
+            </div>
+            <div class="gallery-grid gallery-grid--2">
+                <figure class="gallery-card">
+                    <img src="images/produit.jpg" alt="Produits professionnels de coiffure" loading="lazy" width="800" height="600">
+                    <figcaption class="gallery-card-caption">Produits professionnels</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <img src="images/produit2.jpg" alt="Gamme de soins capillaires professionnels" loading="lazy" width="800" height="600">
+                    <figcaption class="gallery-card-caption">Gamme de soins</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- CTA                                      -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="gallery-cta">
+        <div class="container">
+            <h2 class="gallery-cta-title">Envie d'une nouvelle coiffure ?</h2>
+            <p class="gallery-cta-text">Prenez rendez-vous avec Sandrine et Nathalie</p>
+            <div class="hero-actions">
+                <a href="tel:0682686343" class="btn btn--outline-light">06 82 68 63 43</a>
+                <a href="index.html#contact" class="btn btn--primary">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8 text-center" role="contentinfo">
-        <div class="container mx-auto px-4">
-            <p class="mb-2 text-lg">©2026 Aux P'tits Soins Coiffure</p>
-            <p class="text-gray-400 text-sm mb-4">Prothésiste Capillaire | Onco-coiffure | Salon de coiffure | Valmondois 95</p>
-            
-            <div class="flex flex-wrap justify-center gap-6 mb-6">
-                <a href="https://www.facebook.com/people/Aux-ptits-soins-coiffure/100076858970700/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white hover:text-orange-400 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    Facebook
-                </a>
-                <a href="https://www.instagram.com/aux_ptits_soins_coiffure/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white hover:text-orange-400 transition-colors" aria-label="Instagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                    Instagram
-                </a>
-                <a href="index.html" class="text-white hover:text-orange-400 transition-colors">Accueil</a>
+    <!-- ════════════════════════════════════════ -->
+    <!-- FOOTER                                   -->
+    <!-- ════════════════════════════════════════ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <p class="footer-logo">Aux P'tits Soins</p>
+                    <p class="footer-tagline">Prothésiste Capillaire Médicale<br>Onco-coiffure à Valmondois</p>
+                </div>
+                <div class="footer-nav">
+                    <p class="footer-heading">Navigation</p>
+                    <ul>
+                        <li><a href="index.html#accueil">Accueil</a></li>
+                        <li><a href="index.html#protheses">Prothèses</a></li>
+                        <li><a href="index.html#prestations">Prestations</a></li>
+                        <li><a href="galerie.html">Galerie</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <p class="footer-heading">Contact</p>
+                    <p>28 bis grande rue<br>95760 Valmondois</p>
+                    <p><a href="tel:0682686343">06 82 68 63 43</a></p>
+                    <p><a href="mailto:onco.coiffure@orange.fr">onco.coiffure@orange.fr</a></p>
+                </div>
+                <div class="footer-social">
+                    <p class="footer-heading">Suivez-nous</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Aux-ptits-soins-coiffure/100076858970700/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/aux_ptits_soins_coiffure/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="https://www.google.com/maps/place/Aux+p%E2%80%99tits+soins+coiffure/@49.0963406,2.1901067" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C7.31 0 3.5 3.81 3.5 8.5c0 5.25 7.5 14.5 8.5 14.5s8.5-9.25 8.5-14.5C20.5 3.81 16.69 0 12 0zm0 12c-1.93 0-3.5-1.57-3.5-3.5S10.07 5 12 5s3.5 1.57 3.5 3.5S13.93 12 12 12z"/></svg>
+                        </a>
+                    </div>
+                    <div class="footer-partner">
+                        <a href="https://www.anydavray.com" target="_blank" rel="noopener noreferrer" aria-label="Any d'Avray">
+                            <img src="images/partenaires/logo-any-davray.png" alt="Any d'Avray" class="footer-partner-logo" width="80" height="40" loading="lazy">
+                        </a>
+                        <span class="footer-partner-label">Partenaire agréé</span>
+                    </div>
+                </div>
             </div>
-            
-            <div class="border-t border-gray-700 pt-4">
-                <a href="mentions-legales.html" class="footer-link text-sm">Mentions légales & RGPD</a>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aux P'tits Soins Coiffure — Tous droits réservés</p>
+                <a href="mentions-legales.html">Mentions légales &amp; RGPD</a>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts JS -->
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
-    <script>
-        // Menu mobile
-        function toggleMobileMenu() {
-            document.getElementById('mobileMenu').classList.toggle('active');
-        }
-        
-        // Initialiser AOS (Animate on Scroll)
-        AOS.init({
-            duration: 600,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 50
-        });
-        
-        // Initialiser GLightbox pour les images
-        const lightbox = GLightbox({
-            selector: '.glightbox',
-            touchNavigation: true,
-            loop: true,
-            autoplayVideos: true,
-            openEffect: 'zoom',
-            closeEffect: 'fade',
-            cssEfects: {
-                fade: { in: 'fadeIn', out: 'fadeOut' },
-                zoom: { in: 'zoomIn', out: 'zoomOut' }
-            }
-        });
-        
-        // Smooth scroll pour la navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+    <!-- Scripts -->
+    <script src="scripts/main.js" defer></script>
 </body>
 </html>

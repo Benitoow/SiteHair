@@ -373,6 +373,31 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+/* Section Partenaire Any d'Avray */
+.partner-visual {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.partner-visual img {
+    transition: opacity 0.3s ease;
+}
+
+.partner-visual:hover img {
+    opacity: 0.92;
+}
+
+.partner-video-wrapper {
+    background: #000;
+    aspect-ratio: 16 / 9;
+}
+
+.partner-video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 /* Print styles */
 @media print {
     .floating-contact,

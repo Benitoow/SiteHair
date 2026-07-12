@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://auxptitssoinscoiffure.fr/sitemap.xml
+Sitemap: https://auxptitsoinscoiffure.fr/sitemap.xml
 
 # Crawl-delay (optionnel)
 Crawl-delay: 1

@@ -14,7 +14,7 @@
     /* Text */
     --text: #2B2724;
     --text-secondary: #5A5550;
-    --text-muted: #7A7570;
+    --text-muted: #6E6964;
 
     /* Backgrounds */
     --bg: #FAFAF7;
@@ -86,6 +86,15 @@ button {
     cursor: pointer;
     border: none;
     background: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+video:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* ── Skip Link ─────────────────────────────────────────────── */
@@ -428,6 +437,50 @@ button {
     line-height: 1.7;
 }
 
+/* ── Quick paths ───────────────────────────────────────────── */
+.quick-paths {
+    padding: 2.5rem 0;
+    background: var(--bg-warm);
+    border-bottom: 1px solid var(--border-light);
+}
+.quick-paths-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.quick-paths-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+.quick-path-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem;
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.quick-path-card:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+.quick-path-label {
+    font-weight: 600;
+    color: var(--primary);
+}
+.quick-path-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
 /* ── Journey ───────────────────────────────────────────────── */
 .journey-grid {
     display: grid;
@@ -544,6 +597,21 @@ button {
     font-weight: 600;
     padding: 0.2rem 0.6rem;
     border-radius: 99px;
+}
+.reimbursement-note {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-left: 3px solid var(--primary);
+    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+.reimbursement-note a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 /* Partner block */
@@ -856,9 +924,25 @@ button {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(123,101,72,0.12);
 }
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
 .form-field textarea {
     resize: vertical;
     min-height: 100px;
+}
+.form-privacy {
+    margin-top: 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    line-height: 1.55;
+}
+.form-privacy a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 .form-status {
@@ -881,18 +965,39 @@ button {
     min-height: 300px;
     border-radius: var(--radius);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
 }
 #map {
     width: 100%;
-    height: 100%;
+    flex: 1;
     min-height: 300px;
-    border-radius: var(--radius);
+}
+.map-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+    background: var(--bg-warm);
+}
+.contact-map-actions {
+    padding: 0.9rem;
+    text-align: center;
+    border-top: 1px solid var(--border-light);
+    background: var(--white);
+}
+.contact-map-actions .btn {
+    width: 100%;
 }
 
 /* ── Floating contact ──────────────────────────────────────── */
 .floating-contact {
     position: fixed;
-    bottom: 1.5rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
     right: 1.5rem;
     z-index: 40;
     display: flex;
@@ -1022,6 +1127,9 @@ button {
 
 /* sm: 640px */
 @media (min-width: 640px) {
+    .quick-paths-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
     .trust-grid {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -1076,6 +1184,9 @@ button {
     }
     .contact-map {
         min-height: 100%;
+    }
+    .contact-map-actions .btn {
+        width: auto;
     }
     .services-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1225,6 +1336,16 @@ button {
 .gallery-card:hover img {
     transform: scale(1.03);
 }
+.gallery-lightbox-trigger {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-align: inherit;
+}
+.gallery-lightbox-trigger:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
 .gallery-card--square img {
     aspect-ratio: 1;
     height: auto;
@@ -1341,6 +1462,53 @@ button {
 /* Active nav link */
 .nav-link--active {
     color: var(--primary) !important;
+    font-weight: 600;
+}
+
+/* Gallery lightbox */
+.lightbox {
+    width: min(92vw, 980px);
+    max-height: 92vh;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius);
+    color: #fff;
+    background: #171513;
+    box-shadow: var(--shadow-lg);
+}
+.lightbox::backdrop {
+    background: rgba(20, 18, 16, 0.82);
+}
+.lightbox-content {
+    position: relative;
+}
+.lightbox img {
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    background: #111;
+}
+.lightbox-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.68);
+    font-size: 1.8rem;
+    line-height: 1;
+}
+.lightbox-caption {
+    padding: 0.8rem 1rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+.nav-links a[aria-current="page"],
+.mobile-link[aria-current="page"] {
+    color: var(--primary);
     font-weight: 600;
 }
 .nav-link--active::after {
@@ -1467,4 +1635,16 @@ button {
     .before-after-item img { height: 340px; }
     .legal-content { padding: 3rem 2.5rem; }
     .legal-hero-title { font-size: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

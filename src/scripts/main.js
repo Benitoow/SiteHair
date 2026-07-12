@@ -10,18 +10,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobile = document.getElementById('mobileMenu');
 
     if (toggle && mobile) {
-        toggle.addEventListener('click', () => {
-            const open = mobile.classList.toggle('open');
+        const setMenuState = (open) => {
+            mobile.classList.toggle('open', open);
             toggle.classList.toggle('active', open);
-            toggle.setAttribute('aria-expanded', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        };
+
+        toggle.addEventListener('click', () => {
+            setMenuState(!mobile.classList.contains('open'));
         });
 
         mobile.querySelectorAll('.mobile-link').forEach(link => {
             link.addEventListener('click', () => {
-                mobile.classList.remove('open');
-                toggle.classList.remove('active');
-                toggle.setAttribute('aria-expanded', 'false');
+                setMenuState(false);
             });
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mobile.classList.contains('open')) {
+                setMenuState(false);
+                toggle.focus();
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            if (
+                mobile.classList.contains('open') &&
+                !mobile.contains(event.target) &&
+                !toggle.contains(event.target)
+            ) {
+                setMenuState(false);
+            }
         });
     }
 
@@ -35,30 +55,96 @@ document.addEventListener('DOMContentLoaded', () => {
         onScroll();
     }
 
+    // ── Gallery lightbox ─────────────────────────────────────
+    const lightbox = document.getElementById('imageLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    if (lightbox && lightboxImage && lightboxCaption && lightboxClose) {
+        let lastTrigger = null;
+
+        document.querySelectorAll('.gallery-card img, .before-after-item img').forEach(img => {
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'gallery-lightbox-trigger';
+            trigger.setAttribute('aria-label', `Agrandir : ${img.alt}`);
+            img.parentNode.insertBefore(trigger, img);
+            trigger.appendChild(img);
+
+            trigger.addEventListener('click', () => {
+                lastTrigger = trigger;
+                lightboxImage.src = img.currentSrc || img.src;
+                lightboxImage.alt = img.alt;
+
+                const figure = trigger.closest('figure');
+                const caption = figure ? figure.querySelector('figcaption') : null;
+                lightboxCaption.textContent = caption ? caption.textContent.trim() : img.alt;
+
+                if (typeof lightbox.showModal === 'function') {
+                    lightbox.showModal();
+                    lightboxClose.focus();
+                }
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => lightbox.close());
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) lightbox.close();
+        });
+        lightbox.addEventListener('close', () => {
+            lightboxImage.src = '';
+            if (lastTrigger) lastTrigger.focus();
+        });
+    }
+
     // ── Leaflet map ──────────────────────────────────────────
     const mapEl = document.getElementById('map');
-    if (mapEl && typeof L !== 'undefined') {
+    if (mapEl) {
         const lat = 49.09650;
         const lng = 2.19050;
 
-        const map = L.map('map', {
-            scrollWheelZoom: false,
-            attributionControl: false
-        }).setView([lat, lng], 16);
+        const initMap = () => {
+            if (mapEl.dataset.initialized === 'true') return;
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19
-        }).addTo(map);
+            if (typeof L === 'undefined') {
+                mapEl.classList.add('map-fallback');
+                mapEl.textContent = 'La carte est indisponible. Utilisez le bouton itinéraire ci-dessous.';
+                return;
+            }
 
-        L.marker([lat, lng]).addTo(map).bindPopup(
-            '<strong>Aux P\'tits Soins Coiffure</strong><br>' +
-            '28 bis grande rue<br>' +
-            '95760 Valmondois<br>' +
-            '<a href="tel:0682686343">06 82 68 63 43</a>'
-        ).openPopup();
+            mapEl.dataset.initialized = 'true';
 
-        // Fix map rendering in hidden/lazy containers
-        setTimeout(() => map.invalidateSize(), 300);
+            const map = L.map('map', {
+                scrollWheelZoom: false
+            }).setView([lat, lng], 16);
+
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            L.marker([lat, lng]).addTo(map).bindPopup(
+                '<strong>Aux P\'tits Soins Coiffure</strong><br>' +
+                '28 bis grande rue<br>' +
+                '95760 Valmondois<br>' +
+                '<a href="tel:0682686343">06 82 68 63 43</a>'
+            ).openPopup();
+
+            setTimeout(() => map.invalidateSize(), 100);
+        };
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    initMap();
+                    observer.disconnect();
+                }
+            }, { rootMargin: '200px' });
+            observer.observe(mapEl);
+        } else {
+            initMap();
+        }
     }
 
     // ── Formspree form handler ───────────────────────────────
@@ -67,13 +153,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitBtn = document.getElementById('submitBtn');
     const btnText = document.getElementById('btnText');
 
-    if (form) {
+    if (form && status) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             status.hidden = true;
             status.className = 'form-status';
 
-            if (submitBtn) submitBtn.disabled = true;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.setAttribute('aria-busy', 'true');
+            }
             if (btnText) btnText.textContent = 'Envoi en cours…';
 
             try {
@@ -96,7 +185,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 status.classList.add('form-status--error');
                 status.hidden = false;
             } finally {
-                if (submitBtn) submitBtn.disabled = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.removeAttribute('aria-busy');
+                }
                 if (btnText) btnText.textContent = 'Envoyer le message';
             }
         });

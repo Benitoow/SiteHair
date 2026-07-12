@@ -19,7 +19,13 @@
     <meta property="og:title" content="Galerie | Aux P'tits Soins Coiffure | Valmondois">
     <meta property="og:description" content="Découvrez nos réalisations coiffure, prothèses capillaires et produits professionnels — Prothésiste Capillaire et Onco-coiffure à Valmondois.">
     <meta property="og:image" content="https://auxptitsoinscoiffure.fr/images/salon.jpg">
+    <meta property="og:image:alt" content="Intérieur du salon Aux P'tits Soins Coiffure à Valmondois">
     <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Aux P'tits Soins Coiffure">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Galerie | Aux P'tits Soins Coiffure — Valmondois">
+    <meta name="twitter:description" content="Découvrez le salon, nos réalisations coiffure, prothèses capillaires, turbans et produits professionnels.">
+    <meta name="twitter:image" content="https://auxptitsoinscoiffure.fr/images/salon.jpg">
 
     <title>Galerie | Aux P'tits Soins Coiffure — Valmondois</title>
 
@@ -50,7 +56,7 @@
                     <li><a href="index.html#accueil">Accueil</a></li>
                     <li><a href="index.html#protheses">Prothèses</a></li>
                     <li><a href="index.html#prestations">Prestations</a></li>
-                    <li><a href="galerie.html" class="nav-link--active">Galerie</a></li>
+                    <li><a href="galerie.html" class="nav-link--active" aria-current="page">Galerie</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -58,7 +64,7 @@
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
                 <span>06 82 68 63 43</span>
             </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -67,7 +73,7 @@
             <a href="index.html#accueil" class="mobile-link">Accueil</a>
             <a href="index.html#protheses" class="mobile-link">Prothèses Capillaires</a>
             <a href="index.html#prestations" class="mobile-link">Prestations</a>
-            <a href="galerie.html" class="mobile-link">Galerie</a>
+            <a href="galerie.html" class="mobile-link" aria-current="page">Galerie</a>
             <a href="index.html#contact" class="mobile-link">Contact</a>
             <a href="tel:0682686343" class="mobile-link mobile-link--cta">Appeler le salon</a>
         </div>
@@ -197,17 +203,17 @@
             <!-- Certifications -->
             <div class="gallery-badges">
                 <div class="trust-badge">
-                    <img src="images/Logo_Institut_national_du_cancer.svg.png" alt="Certifié par l'Institut National du Cancer" class="trust-badge-img" width="48" height="48" loading="lazy">
+                    <img src="images/Logo_Institut_national_du_cancer.svg.png" alt="Institut national du cancer" class="trust-badge-img" width="48" height="48" loading="lazy">
                     <div>
-                        <p class="trust-badge-title">Certifié INCa</p>
-                        <p class="trust-badge-text">Institut National du Cancer</p>
+                        <p class="trust-badge-title">Information INCa</p>
+                        <p class="trust-badge-text">Repères sur les prothèses capillaires</p>
                     </div>
                 </div>
                 <div class="trust-badge">
-                    <img src="images/Aide-financiere-Securite-sociale.jpg" alt="Agréé CPAM Sécurité sociale" class="trust-badge-img" width="48" height="48" loading="lazy">
+                    <img src="images/Aide-financiere-Securite-sociale.jpg" alt="Assurance Maladie" class="trust-badge-img" width="48" height="48" loading="lazy">
                     <div>
-                        <p class="trust-badge-title">Agréé CPAM</p>
-                        <p class="trust-badge-text">Sécurité sociale</p>
+                        <p class="trust-badge-title">Prise en charge possible</p>
+                        <p class="trust-badge-text">Selon prescription et couverture</p>
                     </div>
                 </div>
             </div>
@@ -217,12 +223,12 @@
                 <h3 class="gallery-category-title">Prothèses Capillaires</h3>
                 <div class="gallery-grid gallery-grid--2">
                     <figure class="gallery-card">
-                        <img src="images/Prothèse capillaire cheveux naturels.jpg" alt="Prothèse capillaire en cheveux naturels agréée CPAM" loading="lazy" width="800" height="600">
-                        <figcaption class="gallery-card-caption">Prothèse cheveux naturels — Agréé CPAM</figcaption>
+                        <img src="images/Prothèse capillaire cheveux naturels.jpg" alt="Prothèse capillaire en cheveux naturels" loading="lazy" width="800" height="600">
+                        <figcaption class="gallery-card-caption">Prothèse en cheveux naturels</figcaption>
                     </figure>
                     <figure class="gallery-card">
-                        <img src="images/onco.jpg" alt="Collection de prothèses capillaires certifié INCa" loading="lazy" width="800" height="600">
-                        <figcaption class="gallery-card-caption">Notre collection — Certifié INCa</figcaption>
+                        <img src="images/onco.jpg" alt="Collection de prothèses capillaires médicales" loading="lazy" width="800" height="600">
+                        <figcaption class="gallery-card-caption">Notre collection de prothèses</figcaption>
                     </figure>
                 </div>
             </div>
@@ -285,6 +291,14 @@
     </section>
 
     </main>
+
+    <dialog class="lightbox" id="imageLightbox" aria-label="Aperçu de l'image">
+        <div class="lightbox-content">
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer l'aperçu">&times;</button>
+            <img id="lightboxImage" src="" alt="">
+            <p id="lightboxCaption" class="lightbox-caption"></p>
+        </div>
+    </dialog>
 
     <!-- ════════════════════════════════════════ -->
     <!-- FOOTER                                   -->

@@ -2,7 +2,7 @@
 
 ## ✅ Avant de mettre en ligne
 
-- [ ] Remplacer `https://auxptitssoinscoiffure.fr` par le vrai domaine dans :
+- [x] Utiliser `https://auxptitsoinscoiffure.fr` dans :
   - [ ] `src/index.html` (meta tags + JSON-LD)
   - [ ] `src/galerie.html` (meta tags)
   - [ ] `src/robots.txt` (sitemap URL)
@@ -23,7 +23,7 @@
 - [ ] S'assurer que les coordonnées sont correctes :
   - 28 bis grande rue, 95760 Valmondois
   - 06.82.68.63.43
-  - sandrine12rousseau@orange.fr
+  - onco.coiffure@orange.fr
 - [ ] Ajouter des photos du salon
 - [ ] Ajouter la description complète avec les spécialités
 - [ ] Configurer les horaires : Mar-Sam 10h-19h, Fermé Lun/Dim
@@ -42,7 +42,7 @@
 **Aux P'tits Soins Coiffure**
 - 📍 28 bis grande rue, 95760 Valmondois
 - ☎️ 06.82.68.63.43
-- 📧 sandrine12rousseau@orange.fr
+- 📧 onco.coiffure@orange.fr
 - 👍 Facebook: https://www.facebook.com/people/Aux-ptits-soins-coiffure/100076858970700/
 
 ## 🎯 Spécialités à mettre en avant

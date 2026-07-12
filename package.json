@@ -1,11 +1,11 @@
 {
   "name": "hair-salon-website",
   "version": "1.0.0",
-  "description": "Website for a hair salon",
+  "description": "Site vitrine d'Aux P'tits Soins Coiffure à Valmondois",
   "scripts": {
-    "dev": "npx tailwindcss -i ./src/styles/main.css -o ./src/styles/output.css --watch",
-    "build": "npx tailwindcss -i ./src/styles/main.css -o ./src/styles/output.css --minify",
-    "start": "http-server -p 3000"
+    "dev": "http-server src -p 3000 -c-1",
+    "build": "node -e \"require('fs').accessSync('src/index.html')\"",
+    "start": "http-server src -p 3000"
   },
   "dependencies": {
     "http-server": "^0.12.3"

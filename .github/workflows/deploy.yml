@@ -21,10 +21,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
       - name: Prepare artifact (copy src -> dist and fix absolute paths)
         run: |
           mkdir -p dist
           cp -r src/* dist/
+          cp CNAME dist/CNAME
+          cp .nojekyll dist/.nojekyll
           # Replace absolute "/src/" references with "/" so Pages root works
           find dist -type f -name "*.html" -exec sed -i 's|/src/|/|g' {} \;
           find dist -type f -name "*.css"  -exec sed -i 's|/src/|/|g' {} \;

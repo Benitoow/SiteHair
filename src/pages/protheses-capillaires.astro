@@ -1,0 +1,359 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import PriceList from '@/components/PriceList.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Faq from '@/components/Faq.astro';
+import ReperesPartenaires from '@/components/ReperesPartenaires.astro';
+import Icon from '@/components/Icon.astro';
+import { anneeTarifs, categorie } from '@/data/tarifs';
+import { faqProtheses } from '@/data/faq';
+import { classesRemboursement, noteAmoAmc, sourceClasses } from '@/data/remboursement';
+import { salon } from '@/data/salon';
+import { schemaFaq, schemaFilAriane } from '@/lib/schema';
+import { largeursHero, qualiteHero, sizesHero } from '@/lib/images';
+
+import imgHero from '@/assets/images/onco-accompagnement.jpg';
+import logoAny from '@/assets/images/partenaires/any-davray-logo-texte.png';
+import imgClara from '@/assets/images/partenaires/perruque-clara.jpg';
+import imgAngel from '@/assets/images/partenaires/perruque-angel.jpg';
+import imgPerfection from '@/assets/images/partenaires/perruque-perfection.jpg';
+import imgLuna from '@/assets/images/partenaires/perruque-luna.jpg';
+import imgPoster from '@/assets/images/partenaires/video-poster.jpg';
+import imgProthese from '@/assets/images/prothese-cheveux-naturels.jpg';
+import imgEssayage from '@/assets/images/onco-protheses-essayage.webp';
+import imgTurban1 from '@/assets/images/turban-1.jpg';
+import imgTurban2 from '@/assets/images/turban-2.jpg';
+
+const onco = categorie('onco');
+const poster = await getImage({ src: imgPoster, width: 1200, format: 'webp' });
+// Photo de héros préchargée : elle est le plus grand contenu peint sur la page.
+const heroImage = await getImage({ src: imgHero, widths: largeursHero(imgHero), format: 'webp', quality: qualiteHero });
+
+const etapes = [
+  {
+    icone: 'clock-light',
+    titre: 'Avant la chute',
+    texte:
+      "Dès l'annonce du traitement, nous vous accueillons pour préparer votre prothèse capillaire. Choix du modèle, de la couleur et de la coupe : tout se fait en douceur, à votre rythme.",
+  },
+  {
+    icone: 'shield-check-light',
+    titre: 'Pendant le traitement',
+    texte:
+      'Adaptation de la prothèse, modelage crânien apaisant, soins du cuir chevelu. Un espace intimiste où vous vous sentez écoutée et en confiance.',
+  },
+  {
+    icone: 'sun-light',
+    titre: 'Après le traitement',
+    texte:
+      'Nous restons à vos côtés pour le retour de vos cheveux naturels : coupes adaptées, conseils de soins et suivi personnalisé pour retrouver pleinement confiance en vous.',
+  },
+];
+
+const soins = [
+  "Shampoing et soin hydratant, pose de masque à l'argile",
+  'Modelage crânien et des mains',
+  'Suivi et conseils de mise en place de la prothèse capillaire',
+  "Accompagnement pour l'entretien de la prothèse",
+];
+
+const modeles = [
+  { src: imgClara, nom: 'Clara', alt: "Perruque médicale Clara, Any d'Avray" },
+  { src: imgAngel, nom: 'Angel', alt: "Perruque médicale Angel, Any d'Avray" },
+  { src: imgPerfection, nom: 'Perfection', alt: "Perruque médicale Perfection, Any d'Avray" },
+  { src: imgLuna, nom: 'Luna', alt: "Perruque médicale Luna, Any d'Avray" },
+];
+
+const fil = [
+  { nom: 'Accueil', href: '/' },
+  { nom: 'Prothèses & onco-coiffure', href: '/protheses-capillaires.html' },
+];
+---
+
+<BaseLayout
+  title="Prothèses capillaires et onco-coiffure à Valmondois | Aux P'tits Soins"
+  description="Prothésiste capillaire à Valmondois : prothèses capillaires médicales, nouvelles classes de remboursement 2026, onco-coiffure et accompagnement."
+  path="/protheses-capillaires.html"
+  ogImage="/og/protheses.jpg"
+  ogImageAlt="Accompagnement en onco-coiffure au salon Aux P'tits Soins"
+  current="/protheses-capillaires.html"
+  jsonLd={[schemaFilAriane(fil.map((f) => ({ nom: f.nom, chemin: f.href }))), schemaFaq(faqProtheses, '/protheses-capillaires.html')]}
+  preloadImage={{ href: heroImage.src, srcset: heroImage.srcSet.attribute, sizes: sizesHero }}
+>
+  <PageHero
+    eyebrow="Onco-coiffure · Prothésiste capillaire"
+    title="Prothèses capillaires &amp; <em>onco-coiffure</em>"
+    lead={`Retrouvez confiance et bien-être pendant et après la perte de cheveux. ${salon.coiffeuse} vous accompagne avec douceur, de l'annonce du traitement au retour de vos cheveux.`}
+    image={imgHero}
+    imageAlt="Modelage crânien apaisant au salon"
+    imagePosition="52% 32%"
+    fil={fil}
+  >
+    <a href={salon.telephone.lien} class="btn btn-light">
+      <Icon name="phone-light" size="1.15em" />
+      Prendre rendez-vous
+    </a>
+    <a href="#parcours" class="btn btn-ghost-light">Le parcours d'accompagnement</a>
+  </PageHero>
+
+  <ReperesPartenaires class="pt-8 pb-8 lg:pt-10 lg:pb-10" />
+
+  <section id="parcours" class="section scroll-mt-20" aria-labelledby="titre-parcours">
+    <div class="container-site">
+      <div class="max-w-3xl">
+        <p data-reveal class="eyebrow">Votre parcours</p>
+        <h2 id="titre-parcours" data-reveal class="display-2 mt-5">À vos côtés, <em>à chaque étape</em></h2>
+      </div>
+      <ol class="relative mt-16 grid gap-6 lg:grid-cols-3">
+        <span aria-hidden="true" class="absolute left-0 right-0 top-[3.25rem] hidden h-px bg-line lg:block"></span>
+        {
+          etapes.map((e, i) => (
+            <li data-reveal class="relative rounded-[2rem] border border-line bg-white p-8 sm:p-10">
+              <div class="flex items-center justify-between">
+                <span class="grid size-14 place-items-center rounded-full bg-blush-soft text-mocha-deep">
+                  <Icon name={e.icone} size="1.7rem" />
+                </span>
+                <span aria-hidden="true" class="font-display text-[3.2rem] leading-none text-mocha">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <h3 class="display-3 mt-8">{e.titre}</h3>
+              <p class="mt-4 text-taupe">{e.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="tarifs" class="section scroll-mt-20 bg-ivory-deep" aria-labelledby="titre-soins">
+    <div class="container-site grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+      <div>
+        <p data-reveal class="eyebrow">Soins et tarifs</p>
+        <h2 id="titre-soins" data-reveal class="display-2 mt-5">Des soins pensés <em>pour vous</em></h2>
+        <p data-reveal class="lead mt-6">
+          Prothésiste capillaire à {salon.adresse.ville}, le salon est spécialisé dans la prothèse capillaire médicale et
+          l'onco-coiffure : un espace dédié à votre bien-être, où chaque solution est adaptée à vos besoins.
+        </p>
+        <ul class="mt-10 space-y-4">
+          {
+            soins.map((s) => (
+              <li data-reveal class="flex items-start gap-4">
+                <span class="mt-0.5 grid size-8 flex-none place-items-center rounded-full bg-white text-mocha-deep">
+                  <Icon name="check-light" size="1.1rem" />
+                </span>
+                <span class="text-[1.05rem] text-coffee">{s}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div data-reveal class="self-start rounded-[2rem] bg-white p-7 shadow-[0_40px_80px_-50px_rgb(83_70_64/0.45)] sm:p-10">
+        <h3 class="display-3">Tarifs onco-coiffure <em>{anneeTarifs}</em></h3>
+        <PriceList categorie={onco} class="mt-6" />
+        <div class="mt-8 rounded-2xl bg-ivory p-5 text-[0.95rem] text-taupe">
+          <p>
+            La prise en charge dépend de la prescription, de la classe choisie et de votre couverture complémentaire.
+          </p>
+          <ul class="mt-3 space-y-2">
+            {onco.notes?.map((n) => (
+              <li class="flex items-start gap-2.5">
+                <Icon name="check-light" size="1.05rem" class="mt-1 flex-none text-mocha-deep" />
+                <span class="text-coffee">{n}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="#remboursement" class="link-arrow mt-3">
+            Les nouvelles classes de remboursement 2026 <Icon name="arrow-down-light" size="1.05em" />
+          </a>
+          <a href={salon.liens.ameliPerruques} target="_blank" rel="noopener noreferrer" class="link-arrow mt-3">
+            Les règles de l'Assurance Maladie <Icon name="arrow-up-right-light" size="1.05em" />
+            <span class="sr-only">(nouvel onglet)</span>
+          </a>
+          <a href="/#contact" class="link-arrow mt-3">
+            Poser une question sur la prise en charge <Icon name="arrow-right-light" size="1.05em" />
+          </a>
+        </div>
+        <p class="mt-5 text-sm text-taupe">Prix TTC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-partenaire">
+    <div class="container-site">
+      <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <p data-reveal class="eyebrow">Partenaire agréé</p>
+          <h2 id="titre-partenaire" data-reveal class="display-2 mt-5">Any d'Avray, <em>le naturel avant tout</em></h2>
+          <p data-reveal class="lead mt-6">Des prothèses capillaires haut de gamme alliant confort, naturel et élégance.</p>
+        </div>
+        <div data-reveal class="flex flex-col items-start gap-4 lg:items-end">
+          <a
+            href={salon.partenaire.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-4 self-start rounded-2xl border border-line bg-white px-5 py-3 transition-colors hover:border-khaki lg:self-end"
+          >
+            <Image src={logoAny} alt="Any d'Avray" width={160} class="h-10 w-auto" />
+            <span class="text-sm font-semibold text-coffee">Voir les collections</span>
+            <Icon name="arrow-up-right-light" size="1.1rem" class="text-mocha" />
+            <span class="sr-only">(nouvel onglet)</span>
+          </a>
+          <a href={salon.partenaire.instagram} target="_blank" rel="noopener noreferrer" class="link-arrow text-[0.95rem]">
+            <Icon name="instagram-logo-light" size="1.15em" />
+            Suivre Any d'Avray sur Instagram — @{salon.partenaire.instagramHandle}
+            <span class="sr-only">(nouvel onglet)</span>
+          </a>
+        </div>
+      </div>
+
+      <ul class="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        {
+          modeles.map((m) => (
+            <li data-reveal>
+              <figure class="group">
+                <div class="aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ivory-deep">
+                  <Image
+                    src={m.src}
+                    alt={m.alt}
+                    widths={[320, 520]}
+                    sizes="(min-width: 1024px) 22vw, 45vw"
+                    class="size-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+                  />
+                </div>
+                <figcaption class="mt-3 font-display text-2xl">{m.nom}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+
+      <figure data-reveal class="mt-14 overflow-hidden rounded-[2rem] bg-coffee-night">
+        <video
+          controls
+          preload="none"
+          playsinline
+          poster={poster.src}
+          class="aspect-video w-full object-cover"
+          aria-label="Vidéo de présentation des perruques médicales Any d'Avray"
+          aria-describedby="legende-video"
+        >
+          <source src="/videos/any-davray-perruques-medicales.mp4" type="video/mp4" />
+          Votre navigateur ne lit pas cette vidéo.
+        </video>
+        <figcaption id="legende-video" class="space-y-2 px-6 py-5 text-sm leading-relaxed text-mist">
+          <p class="text-linen">Présentation de plusieurs modèles de perruques médicales Any d'Avray (vidéo du partenaire).</p>
+          <p>
+            <strong class="font-semibold text-linen">Description textuelle de la vidéo :</strong> dans un studio photo, une
+            équipe prépare et coiffe des mannequins avant les prises de vue. Plusieurs femmes présentent ensuite des perruques
+            médicales Any d'Avray de coupes et de couleurs variées (cheveux courts blonds ou gris, carré brun, cheveux longs
+            bruns ou auburn). Le film se termine sur le logo « Any d'Avray Paris – Un réseau de professionnels qualifiés ».
+            La bande-son est une musique instrumentale, sans parole.
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-tight bg-ivory-deep" aria-labelledby="titre-turbans">
+    <div class="container-site">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p data-reveal class="eyebrow">Au salon</p>
+          <h2 id="titre-turbans" data-reveal class="display-2 mt-5">Prothèses <em>et turbans</em></h2>
+        </div>
+        <a data-reveal href="/galerie.html#onco" class="link-arrow">
+          Voir la galerie <Icon name="arrow-right-light" size="1.05em" />
+        </a>
+      </div>
+      <ul class="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        {
+          [
+            { src: imgProthese, alt: 'Prothèse capillaire en cheveux naturels', legende: 'Prothèse en cheveux naturels' },
+            { src: imgEssayage, alt: 'Essayage de prothèses capillaires au salon', legende: 'Essayage au salon' },
+            { src: imgTurban1, alt: 'Turban élégant de la collection', legende: 'Turban élégant' },
+            { src: imgTurban2, alt: 'Turban drapé couleur taupe', legende: 'Turban drapé' },
+          ].map((p) => (
+            <li data-reveal>
+              <figure>
+                <div class="aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-ivory">
+                  <Image src={p.src} alt={p.alt} widths={[320, 520]} sizes="(min-width: 1024px) 22vw, 45vw" class="size-full object-cover" />
+                </div>
+                <figcaption class="mt-3 text-sm text-taupe">{p.legende}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ Nouvelles classes de remboursement (dès 2026) ═════════ -->
+  <!-- Fiche remise par Sandrine : tout le contenu, SANS les codes de chaque classe. -->
+  <section id="remboursement" class="section scroll-mt-24" aria-labelledby="titre-remboursement">
+    <div class="container-site">
+      <div class="max-w-3xl">
+        <p data-reveal class="eyebrow">Nouvelles classes 2026</p>
+        <h2 id="titre-remboursement" data-reveal class="display-2 mt-5">Les nouvelles classes <em>de remboursement</em></h2>
+        <p data-reveal class="lead mt-6">
+          Dès 2026, les prothèses capillaires médicales et les accessoires capillaires sont répartis en nouvelles classes de
+          remboursement. Voici les caractéristiques de chaque catégorie et la prise en charge par l'Assurance Maladie Obligatoire
+          (AMO) et, le cas échéant, par votre Assurance Maladie Complémentaire (AMC).
+        </p>
+      </div>
+
+      <ul class="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {
+          classesRemboursement.map((c) => (
+            <li data-reveal class="flex h-full flex-col rounded-[2rem] border border-line bg-white p-7 sm:p-8">
+              <p class="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-mocha-deep">{c.libelle}</p>
+              <h3 class="display-3 mt-4">{c.titre}</h3>
+              {c.sousTitre && <p class="mt-1.5 text-[0.98rem] text-taupe">{c.sousTitre}</p>}
+              {c.precision && <p class="mt-1.5 text-[0.95rem] text-taupe">{c.precision}</p>}
+
+              <div class="mt-6 border-t border-line pt-5">
+                {c.prix ? (
+                  <Fragment>
+                    <p class="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-taupe">Prix de vente public</p>
+                    <p class="mt-2 font-display text-[2rem] leading-none text-mocha-deep">{c.prix}</p>
+                  </Fragment>
+                ) : (
+                  <p class="font-display text-[1.5rem] leading-snug text-mocha-deep">{c.surDevis}</p>
+                )}
+              </div>
+
+              <div class="mt-5 rounded-2xl bg-ivory p-5 text-[0.95rem] leading-relaxed text-coffee">
+                <p>{c.amo}</p>
+                {c.amc && <p class="mt-2">{c.amc}</p>}
+                {c.sansReste && (
+                  <p class="mt-3 flex items-center gap-2 text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-mocha-deep">
+                    <Icon name="check-light" size="1.15rem" class="flex-none" />
+                    Pas de reste à charge
+                  </p>
+                )}
+              </div>
+
+              {c.description && <p class="mt-5 text-[0.95rem] leading-relaxed text-taupe">{c.description}</p>}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-10 max-w-3xl text-sm leading-relaxed text-taupe">
+        <p>{noteAmoAmc}</p>
+        <p class="mt-2">{sourceClasses} Pour toute question sur votre prise en charge, le salon est à votre écoute.</p>
+        <a href="/#contact" class="link-arrow mt-5 text-[0.95rem] text-mocha-deep">
+          Poser une question sur la prise en charge <Icon name="arrow-right-light" size="1.05em" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqProtheses} titre="Vos questions sur l'accompagnement" fond />
+
+  <CtaBand
+    titre="Un premier rendez&#8209;vous <em>en toute discrétion</em>"
+    texte="Appelez le salon pour convenir d'un moment calme, à votre rythme. Pensez à apporter votre prescription si vous en avez une."
+  />
+</BaseLayout>

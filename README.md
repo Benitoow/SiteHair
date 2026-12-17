@@ -1,53 +1,54 @@
 # Aux P'tits Soins Coiffure
 
-Site vitrine du salon Aux P'tits Soins Coiffure à Valmondois, spécialisé en prothèses capillaires médicales, onco-coiffure et coiffure traditionnelle.
+Site vitrine du salon Aux P'tits Soins Coiffure à Valmondois (95) : coiffure femme, homme et enfant, onco-coiffure et
+prothèses capillaires médicales. En ligne sur [auxptitsoinscoiffure.fr](https://auxptitsoinscoiffure.fr).
 
 ## Pages
 
-- `src/index.html` : accueil, accompagnement, prestations, avis et contact
-- `src/galerie.html` : salon, réalisations, prothèses, turbans et produits
-- `src/mentions-legales.html` : mentions légales et informations RGPD
+| Page | Adresse | Source |
+| --- | --- | --- |
+| Accueil | `/` | `src/pages/index.astro` |
+| Coiffure & tarifs | `/coiffure.html` | `src/pages/coiffure.astro` |
+| Prothèses & onco-coiffure | `/protheses-capillaires.html` | `src/pages/protheses-capillaires.astro` |
+| Galerie | `/galerie.html` | `src/pages/galerie.astro` |
+| Mentions légales | `/mentions-legales.html` | `src/pages/mentions-legales.astro` |
 
 ## Technologies
 
-- HTML5 et CSS3
-- JavaScript natif
-- Leaflet et OpenStreetMap pour la carte
-- Formspree pour le formulaire de contact
-- GitHub Pages pour l'hébergement
+- [Astro](https://astro.build) 7 (site statique), Tailwind CSS 4, TypeScript
+- GSAP + Lenis pour les animations et le défilement doux, React pour les composants interactifs
+- Icônes [Phosphor](https://phosphoricons.com), polices Instrument Serif et Albert Sans auto-hébergées
+- Formspree pour le formulaire, carte du quartier dessinée depuis OpenStreetMap
+- Hébergement GitHub Pages, déployé automatiquement à chaque push sur `main`
 
-## Lancer le site localement
+## Travailler sur le site
 
 ```bash
 npm install
 npm run dev
 ```
 
-Le site est ensuite disponible sur `http://localhost:3000`.
+Le site est alors disponible sur http://localhost:4321.
 
-La commande `npm run build` vérifie que le point d'entrée du site est présent. Le site étant statique, aucun fichier compilé n'est généré.
+| Commande | Rôle |
+| --- | --- |
+| `npm run build` | Vérifie le code (TypeScript) et construit le site dans `dist/` |
+| `npm run preview` | Sert la version construite en local |
+| `npm run tarifs` | Affiche le tableau complet des tarifs, avec les points à confirmer |
+| `npm run assets` | Régénère les favicons et les images de partage |
+| `npm run carte` | Régénère la carte du quartier |
 
-## Structure
+Le détail des règles (où modifier quoi, typographie, couleurs, intégration de composants 21st.dev) est dans
+[AGENTS.md](AGENTS.md).
 
-```text
-src/
-├── index.html
-├── galerie.html
-├── mentions-legales.html
-├── images/
-├── videos/
-├── scripts/main.js
-├── styles/global.css
-├── robots.txt
-└── sitemap.xml
-```
+## Mettre à jour les tarifs
 
-## Déploiement
+1. Modifier `src/data/tarifs.ts`.
+2. Lancer `npm run tarifs` et relire le tableau.
+3. Publier (push sur `main`).
 
-Le workflow `.github/workflows/deploy.yml` publie le contenu de `src/` sur GitHub Pages. Le domaine public configuré est `auxptitsoinscoiffure.fr`.
-
-## Contact
+## Contact du salon
 
 - Téléphone : 06 82 68 63 43
-- Email : onco.coiffure@orange.fr
+- E-mail : onco.coiffure@orange.fr
 - Adresse : 28 bis grande rue, 95760 Valmondois

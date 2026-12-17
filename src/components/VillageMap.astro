@@ -1,0 +1,80 @@
+---
+/**
+ * Carte « au trait » du quartier, générée par `npm run carte` depuis OpenStreetMap (ODbL).
+ * Statique : aucune requête vers un service de cartes quand la page s'affiche.
+ * Servie comme image SVG autonome (styles intégrés au fichier par le générateur) plutôt
+ * qu'incorporée au HTML : la page d'accueil économise ~60 Ko de balisage, ce qui accélère
+ * sensiblement son affichage. L'épingle et la légende restent actionnables : fiche Google Maps
+ * et itinéraire.
+ */
+import carteUrl from '@/assets/carte-valmondois.svg?url';
+import Icon from './Icon.astro';
+import { salon } from '@/data/salon';
+
+interface Props {
+  /** `bande` : format panoramique, pour un bandeau pleine largeur. */
+  variant?: 'carte' | 'bande';
+}
+const { variant = 'carte' } = Astro.props;
+const adresse = `${salon.adresse.rue}, ${salon.adresse.codePostal} ${salon.adresse.ville}`;
+const ratio = variant === 'bande' ? 'aspect-[16/9] sm:aspect-[21/8]' : 'aspect-[7/5]';
+---
+<figure
+  class="overflow-hidden rounded-[1.75rem] border border-linen/10 bg-coffee-deep/70"
+>
+  <div class="relative">
+    <div class={`relative ${ratio}`}>
+      <img
+        src={carteUrl}
+        alt={`Plan du quartier du salon, ${adresse}`}
+        width="1400"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 size-full object-cover"
+      />
+    </div>
+    <a
+      href={salon.liens.googleMaps}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-blush"
+    >
+      <span class="sr-only">Aux P'tits Soins — voir la fiche du salon sur Google Maps (nouvel onglet)</span>
+      <span class="pin-pulse pointer-events-none absolute inset-0 rounded-full bg-blush/40" aria-hidden="true"></span>
+      <span
+        class="relative size-[18px] rounded-full border-[3px] border-coffee-night bg-blush shadow-[0_0_0_6px_rgb(223_200_186/0.18)]"
+        aria-hidden="true"></span>
+      <span
+        aria-hidden="true"
+        class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-linen px-3 py-1.5 font-display text-[1.05rem] leading-none text-coffee-night shadow-lg transition-colors group-hover:bg-white"
+      >
+        Aux P'tits Soins
+      </span>
+    </a>
+    <span class="pointer-events-none absolute bottom-3 left-4 rounded-full bg-coffee-night/90 px-2.5 py-1 text-[0.72rem] tracking-wide text-linen">Sausseron · Valmondois</span>
+  </div>
+  <figcaption class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-linen/10 px-5 py-4">
+    <span class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <a href={salon.liens.itineraire} target="_blank" rel="noopener noreferrer" class="link-arrow text-[0.95rem]">
+        Calculer l'itinéraire <Icon name="arrow-up-right-light" size="1.05em" />
+        <span class="sr-only">(nouvel onglet)</span>
+      </a>
+      <a href={salon.liens.googleMaps} target="_blank" rel="noopener noreferrer" class="link-arrow text-[0.95rem]">
+        La fiche Google <Icon name="arrow-up-right-light" size="1.05em" />
+        <span class="sr-only">(nouvel onglet)</span>
+      </a>
+    </span>
+    <span class="text-[0.7rem] text-mist">Carte : © les contributeurs OpenStreetMap</span>
+  </figcaption>
+</figure>
+
+<style>
+  /* Deux pulsations (moins de 5 s), puis l'anneau reste discret : pas de mouvement infini. */
+  .pin-pulse {
+    animation: pulse-ring 2.4s var(--ease-soft) 2 both;
+  }
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .pin-pulse { animation: none; }
+  }
+</style>

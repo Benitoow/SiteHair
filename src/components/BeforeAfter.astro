@@ -1,0 +1,66 @@
+---
+/** Comparateur avant / après : un curseur (input range, accessible au clavier) révèle la photo « avant ». */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  avant: ImageMetadata;
+  apres: ImageMetadata;
+  legende: string;
+}
+const { avant, apres, legende } = Astro.props;
+---
+
+<figure class="ba-wrap">
+  <div class="ba relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-ivory-deep" style="--pos: 50%">
+    <Image src={apres} alt={`Après : ${legende}`} widths={[400, 640]} quality={55} sizes="(min-width: 768px) 28rem, 92vw" class="absolute inset-0 size-full object-cover" />
+    <div class="ba-avant absolute inset-0">
+      <Image src={avant} alt={`Avant : ${legende}`} widths={[400, 640]} quality={55} sizes="(min-width: 768px) 28rem, 92vw" class="absolute inset-0 size-full object-cover" />
+    </div>
+    <div class="ba-ligne pointer-events-none absolute inset-y-0 w-px bg-white/90" aria-hidden="true">
+      <span class="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-coffee shadow-lg">
+        <Icon name="arrows-left-right-light" size="1.4rem" />
+      </span>
+    </div>
+    <span class="pointer-events-none absolute left-4 top-4 rounded-full bg-coffee-night/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-linen backdrop-blur" aria-hidden="true">Avant</span>
+    <span class="pointer-events-none absolute right-4 top-4 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-coffee backdrop-blur" aria-hidden="true">Après</span>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      step="5"
+      value="50"
+      data-ba
+      aria-label="Comparer la photo avant et la photo après"
+      aria-valuetext="50 % de la photo avant visible"
+      class="absolute inset-0 size-full cursor-ew-resize opacity-0"
+    />
+  </div>
+  <figcaption class="mt-4 text-center text-[0.95rem] text-taupe">{legende}</figcaption>
+</figure>
+
+<style>
+  .ba-avant {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .ba-ligne {
+    left: var(--pos);
+  }
+  .ba:has(input:focus-visible) {
+    outline: 2px solid var(--color-coffee);
+    outline-offset: 4px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLInputElement>('[data-ba]').forEach((range) => {
+    const cadre = range.closest<HTMLElement>('.ba');
+    const maj = () => {
+      cadre?.style.setProperty('--pos', `${range.value}%`);
+      range.setAttribute('aria-valuetext', `${range.value} % de la photo avant visible`);
+    };
+    range.addEventListener('input', maj);
+    maj();
+  });
+</script>

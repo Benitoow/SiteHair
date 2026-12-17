@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { navigation } from '@/data/navigation';
+import { salon } from '@/data/salon';
+import logoAny from '@/assets/images/partenaires/any-davray-logo-texte.png';
+
+const annee = new Date().getFullYear();
+---
+
+<footer class="on-dark bg-coffee-night text-linen">
+  <div class="container-site border-t border-linen/10 py-16 lg:py-20">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
+      <div class="max-w-sm">
+        <p class="font-display text-[2.2rem] leading-none">Aux P'tits Soins</p>
+        <p class="mt-4 text-[0.95rem] leading-relaxed text-mist">
+          Salon de coiffure, onco-coiffure et prothèses capillaires médicales à {salon.adresse.ville}.
+        </p>
+        <div class="mt-6 flex items-center gap-2">
+          <a
+            href={salon.reseaux.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram (nouvel onglet)"
+            class="grid size-11 place-items-center rounded-full border border-linen/25 text-linen transition-colors hover:border-blush hover:text-blush"
+          >
+            <Icon name="instagram-logo-light" size="1.35rem" />
+          </a>
+          <a
+            href={salon.reseaux.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook (nouvel onglet)"
+            class="grid size-11 place-items-center rounded-full border border-linen/25 text-linen transition-colors hover:border-blush hover:text-blush"
+          >
+            <Icon name="facebook-logo-light" size="1.35rem" />
+          </a>
+          <a
+            href={salon.liens.googleMaps}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Fiche Google Maps (nouvel onglet)"
+            class="grid size-11 place-items-center rounded-full border border-linen/25 text-linen transition-colors hover:border-blush hover:text-blush"
+          >
+            <Icon name="map-pin-light" size="1.35rem" />
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Pied de page">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-blush">Le site</p>
+        <ul class="mt-5 space-y-3 text-[0.95rem]">
+          <li><a href="/" class="text-linen/85 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">Accueil</a></li>
+          {
+            navigation.map((item) => (
+              <li>
+                <a href={item.href} class="text-linen/85 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-blush">Contact</p>
+        <address class="mt-5 space-y-3 text-[0.95rem] not-italic">
+          <p class="text-linen/85">{salon.adresse.rue}<br />{salon.adresse.codePostal} {salon.adresse.ville}</p>
+          <p><a href={salon.telephone.lien} class="text-linen/85 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">{salon.telephone.affichage}</a></p>
+          <p><a href={`mailto:${salon.email}`} class="break-all text-linen/85 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">{salon.email}</a></p>
+        </address>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-blush">Horaires</p>
+        <p class="mt-5 text-[0.95rem] text-linen/85">{salon.horaires.resume}</p>
+        <p class="mt-2 text-[0.95rem] text-mist">{salon.horaires.fermeture_hebdo}</p>
+        <a
+          href={salon.partenaire.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-7 inline-flex items-center gap-3 rounded-2xl bg-linen px-3 py-2 transition-opacity hover:opacity-90"
+        >
+          <Image src={logoAny} alt={`${salon.partenaire.nom}, perruques médicales`} width={120} class="h-8 w-auto" />
+          <span class="text-xs font-semibold uppercase tracking-[0.14em] text-coffee-night">Partenaire agréé</span>
+          <span class="sr-only">(nouvel onglet)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col gap-4 border-t border-linen/10 pt-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
+      <p>© {annee} {salon.nom}</p>
+      <a href="/mentions-legales.html" class="inline-block py-1 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-linen hover:decoration-linen">Mentions légales et données personnelles</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,138 @@
+---
+/** Visionneuse plein écran pour la galerie : <dialog> natif, flèches du clavier, Échap pour fermer. */
+import Icon from './Icon.astro';
+---
+
+<dialog
+  id="visionneuse"
+  aria-label="Visionneuse de photos"
+  aria-modal="true"
+  class="visionneuse on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-coffee-night/95 p-0 text-linen backdrop:bg-transparent"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between px-5 py-4">
+      <p class="text-sm text-mist" data-compteur></p>
+      <p class="sr-only" data-annonce aria-live="polite" aria-atomic="true"></p>
+      <button type="button" data-fermer class="grid size-12 place-items-center rounded-full bg-linen/10 transition-colors hover:bg-linen/20">
+        <span class="sr-only">Fermer</span>
+        <Icon name="x-light" size="1.6rem" />
+      </button>
+    </div>
+    <div class="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20">
+      <div data-cadre class="flex h-full max-w-full items-center justify-center"></div>
+      <button type="button" data-precedent class="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-linen/10 transition-colors hover:bg-linen/20 sm:left-6">
+        <span class="sr-only">Photo précédente</span>
+        <Icon name="caret-left-light" size="1.5rem" />
+      </button>
+      <button type="button" data-suivant class="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-linen/10 transition-colors hover:bg-linen/20 sm:right-6">
+        <span class="sr-only">Photo suivante</span>
+        <Icon name="caret-right-light" size="1.5rem" />
+      </button>
+    </div>
+    <p data-legende class="px-6 py-5 text-center font-display text-xl"></p>
+  </div>
+</dialog>
+
+<style>
+  .visionneuse[open] {
+    animation: fade-in 0.35s var(--ease-soft);
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+</style>
+
+<script>
+  import { reprendreDefilementDoux, suspendreDefilementDoux } from '@/lib/lenis-controle';
+
+  const dialog = document.getElementById('visionneuse') as HTMLDialogElement | null;
+  const liens = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
+
+  if (dialog && liens.length) {
+    // L'image est créée en JavaScript : pas de balise <img> sans source dans le HTML.
+    const img = document.createElement('img');
+    img.className = 'max-h-full max-w-full rounded-2xl object-contain shadow-2xl';
+    img.alt = '';
+    img.decoding = 'async';
+    dialog.querySelector('[data-cadre]')?.append(img);
+    const legende = dialog.querySelector<HTMLElement>('[data-legende]')!;
+    const compteur = dialog.querySelector<HTMLElement>('[data-compteur]')!;
+    const annonce = dialog.querySelector<HTMLElement>('[data-annonce]')!;
+    const fermer = dialog.querySelector<HTMLButtonElement>('[data-fermer]');
+    let index = 0;
+    let declencheur: HTMLAnchorElement | null = null;
+
+    const texteAnnonce = () => {
+      const legendeCourante = legende.textContent?.trim() ?? '';
+      return `Photo ${index + 1} sur ${liens.length}${legendeCourante ? ` : ${legendeCourante}` : ''}`;
+    };
+
+    const afficher = (i: number, annoncer = true) => {
+      index = (i + liens.length) % liens.length;
+      const lien = liens[index];
+      img.src = lien.href;
+      img.alt = lien.querySelector('img')?.alt ?? lien.getAttribute('aria-label') ?? '';
+      legende.textContent = lien.dataset.legende ?? '';
+      compteur.textContent = `${index + 1} / ${liens.length}`;
+      if (annoncer) annonce.textContent = texteAnnonce();
+    };
+
+    const annoncerOuverture = () => {
+      // Le lecteur d'écran découvre la région live une fois la boîte de dialogue ouverte.
+      annonce.textContent = '';
+      requestAnimationFrame(() => {
+        annonce.textContent = texteAnnonce();
+      });
+    };
+
+    liens.forEach((lien, i) => {
+      lien.setAttribute('aria-haspopup', 'dialog');
+      lien.addEventListener('click', (e) => {
+        // Laisse les clics avec modificateur (nouvel onglet, etc.) suivre leur cours normal.
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        declencheur = lien;
+        afficher(i, false);
+        dialog.showModal();
+        suspendreDefilementDoux();
+        fermer?.focus();
+        annoncerOuverture();
+      });
+    });
+
+    fermer?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-precedent]')?.addEventListener('click', () => afficher(index - 1));
+    dialog.querySelector('[data-suivant]')?.addEventListener('click', () => afficher(index + 1));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') afficher(index - 1);
+      if (e.key === 'ArrowRight') afficher(index + 1);
+      if (e.key === 'Tab') {
+        // Boucle de tabulation explicite dans la visionneuse.
+        const focusables = Array.from(
+          dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.getClientRects().length > 0);
+        if (!focusables.length) return;
+        const premier = focusables[0];
+        const dernier = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === premier) {
+          e.preventDefault();
+          dernier.focus();
+        } else if (!e.shiftKey && document.activeElement === dernier) {
+          e.preventDefault();
+          premier.focus();
+        }
+      }
+    });
+    dialog.addEventListener('click', (e) => {
+      // La zone sombre ferme la visionneuse ; l'image, la légende et les boutons restent actifs.
+      const cible = e.target as HTMLElement;
+      if (cible.closest('[data-cadre], button, [data-legende], [data-compteur]')) return;
+      dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      reprendreDefilementDoux();
+      (declencheur ?? liens[index])?.focus();
+      declencheur = null;
+    });
+  }
+</script>

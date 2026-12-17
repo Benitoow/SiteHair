@@ -1,21 +1,23 @@
-# Dependencies
+# Dépendances (installées par npm, jamais versionnées)
 node_modules/
 .npm/
-package-lock.json
 
-# Build outputs
+# Sorties de build Astro
 dist/
-build/
-.cache/
+.astro/
+
+# Claude Code : réglages locaux propres à chaque poste
+.claude/settings.local.json
 
 # IDE
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 .idea/
 *.swp
 *.swo
 *~
 
-# OS files
+# Fichiers système
 .DS_Store
 Thumbs.db
 Desktop.ini
@@ -24,18 +26,16 @@ Desktop.ini
 *.log
 npm-debug.log*
 
-# Environment variables
+# Variables d'environnement
 .env
 .env.local
 .env.*.local
 
-# Temporary files
+# Fichiers temporaires
 *.tmp
 *.temp
 .temp/
 
-# PDF and documents (optional - remove if you want to track)
+# Documents de travail (PDF de tarifs, planches de charte graphique)
 *.pdf
-
-# Compiled CSS (if using build process)
-src/styles/*.min.css
+design/

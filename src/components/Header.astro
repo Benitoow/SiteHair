@@ -1,0 +1,146 @@
+---
+import Icon from './Icon.astro';
+import { navigation } from '@/data/navigation';
+import { salon } from '@/data/salon';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+---
+
+<header
+  data-header
+  class="fixed inset-x-0 top-0 z-50 border-b border-line bg-ivory transition-colors duration-500 data-[scrolled]:bg-ivory/95 data-[scrolled]:backdrop-blur-md"
+>
+  <div class="container-site flex h-[4.5rem] items-center gap-3 sm:gap-5 lg:h-20">
+    <a href="/" class="flex min-w-0 flex-col justify-center py-1 leading-none" aria-label={`${salon.nom}, accueil`}>
+      <span class="whitespace-nowrap font-display text-[1.4rem] tracking-[-0.01em] text-coffee min-[380px]:text-[1.7rem] lg:text-[1.9rem]">Aux P'tits Soins</span>
+      <span class="mt-1 hidden whitespace-nowrap text-[0.58rem] font-semibold uppercase tracking-[0.34em] text-taupe min-[380px]:block">Coiffure · Valmondois</span>
+    </a>
+
+    <nav aria-label="Navigation principale" class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-7 xl:gap-9">
+        {
+          navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={current === item.href ? 'page' : undefined}
+                class="relative py-2 text-[0.95rem] text-coffee transition-colors duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-mocha-deep after:transition-transform after:duration-500 after:ease-[var(--ease-soft)] hover:text-mocha-deep hover:after:scale-x-100 aria-[current=page]:text-coffee aria-[current=page]:after:scale-x-100"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a href={salon.telephone.lien} class="btn btn-primary btn-sm ml-auto hidden sm:inline-flex lg:ml-3">
+      <Icon name="phone-light" size="1.15em" />
+      {salon.telephone.affichage}
+    </a>
+
+    <!-- Sur téléphone, l'appel reste à un tap même sans ouvrir le menu. -->
+    <a
+      href={salon.telephone.lien}
+      class="ml-auto grid size-12 flex-none place-items-center rounded-full border border-line bg-ivory/80 text-mocha-deep transition-colors hover:border-mocha-deep hover:text-coffee sm:hidden"
+    >
+      <span class="sr-only">Appeler le salon au {salon.telephone.affichage}</span>
+      <Icon name="phone-light" size="1.4rem" />
+    </a>
+
+    <button
+      type="button"
+      data-menu-open
+      aria-controls="menu-mobile"
+      aria-expanded="false"
+      aria-haspopup="dialog"
+      class="-mr-2 grid size-12 flex-none place-items-center rounded-full text-coffee transition-colors hover:bg-white/70 sm:ml-1 lg:hidden"
+    >
+      <span class="sr-only">Ouvrir le menu</span>
+      <Icon name="list-light" size="1.7rem" />
+    </button>
+  </div>
+</header>
+
+<dialog
+  id="menu-mobile"
+  aria-label="Menu"
+  aria-modal="true"
+  class="menu-dialog m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-ivory p-0 text-coffee backdrop:bg-coffee-night/30"
+>
+  <div class="container-site flex min-h-full flex-col">
+    <div class="flex h-[4.5rem] items-center justify-between">
+      <span class="font-display text-[1.7rem] text-coffee">Aux P'tits Soins</span>
+      <button
+        type="button"
+        data-menu-close
+        class="-mr-2 grid size-12 place-items-center rounded-full text-coffee transition-colors hover:bg-white/70"
+      >
+        <span class="sr-only">Fermer le menu</span>
+        <Icon name="x-light" size="1.7rem" />
+      </button>
+    </div>
+
+    <nav aria-label="Menu mobile" class="mt-8">
+      <ul class="flex flex-col">
+        <li class="menu-item">
+          <a
+            href="/"
+            data-menu-link
+            aria-current={current === '/' ? 'page' : undefined}
+            class="flex items-baseline gap-4 border-b border-line py-4 font-display text-[2.3rem] leading-none aria-[current=page]:italic aria-[current=page]:text-mocha-deep"
+          >
+            <span class="w-7 font-sans text-xs font-semibold tracking-widest text-mocha-deep" aria-hidden="true">01</span>Accueil
+          </a>
+        </li>
+        {
+          navigation.map((item, i) => (
+            <li class="menu-item">
+              <a
+                href={item.href}
+                data-menu-link
+                aria-current={current === item.href ? 'page' : undefined}
+                class="flex items-baseline gap-4 border-b border-line py-4 font-display text-[2.3rem] leading-none aria-[current=page]:italic aria-[current=page]:text-mocha-deep"
+              >
+                <span class="w-7 font-sans text-xs font-semibold not-italic tracking-widest text-mocha-deep" aria-hidden="true">
+                  {String(i + 2).padStart(2, '0')}
+                </span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="menu-item mt-auto space-y-4 pb-10 pt-12">
+      <a href={salon.telephone.lien} class="btn btn-primary w-full">
+        <Icon name="phone-light" size="1.2em" />
+        Appeler le salon · {salon.telephone.affichage}
+      </a>
+      <p class="text-center text-sm text-taupe">{salon.horaires.resume}</p>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .menu-dialog[open] {
+    animation: menu-in 0.5s var(--ease-soft);
+  }
+  .menu-dialog[open] .menu-item {
+    animation: menu-item-in 0.7s var(--ease-soft) both;
+  }
+  .menu-dialog[open] .menu-item:nth-child(2) { animation-delay: 0.04s; }
+  .menu-dialog[open] .menu-item:nth-child(3) { animation-delay: 0.08s; }
+  .menu-dialog[open] .menu-item:nth-child(4) { animation-delay: 0.12s; }
+  .menu-dialog[open] .menu-item:nth-child(5) { animation-delay: 0.16s; }
+  @keyframes menu-in {
+    from { opacity: 0; }
+  }
+  @keyframes menu-item-in {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+</style>

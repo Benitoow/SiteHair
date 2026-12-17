@@ -1,0 +1,40 @@
+---
+import { formatPrix, prixPrestation, type Categorie, type TierId } from '@/data/tarifs';
+
+interface Props {
+  categorie: Categorie;
+  /** Longueur choisie pour les catégories à tarifs variables (Femme). */
+  tier?: TierId;
+  class?: string;
+}
+const { categorie, tier, class: className } = Astro.props;
+---
+
+<div class={className}>
+  {
+    categorie.groupes.map((groupe) => (
+      <div class="mb-8 last:mb-0">
+        {groupe.titre && (
+          <h3 class="price-group-titre mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-taupe">
+            {groupe.titre}
+          </h3>
+        )}
+        <ul class="price-list">
+          {groupe.prestations.map((p) => {
+            const prix = prixPrestation(p, tier);
+            return (
+              <li class="price-row">
+                <span class="price-name">{p.nom}</span>
+                {typeof prix === 'number' ? (
+                  <span class="price-value">{formatPrix(prix)}</span>
+                ) : (
+                  <span class="price-badge">{p.mention}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))
+  }
+</div>

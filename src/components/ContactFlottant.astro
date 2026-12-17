@@ -1,0 +1,92 @@
+---
+/**
+ * Accès rapide permanent à l'appel et à l'e-mail, sur toutes les pages.
+ * Rétablit la barre de contact flottante de la version précédente du site :
+ * sur téléphone, un appel doit rester à un tap quel que soit l'endroit de la page.
+ */
+import Icon from './Icon.astro';
+import { salon } from '@/data/salon';
+
+const sujetEmail = encodeURIComponent('Demande de rendez-vous');
+---
+<aside
+  data-contact-flottant
+  aria-label="Contact rapide"
+  class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-2.5 transition-opacity duration-300 print:hidden sm:gap-3"
+>
+  <a
+    href={`mailto:${salon.email}?subject=${sujetEmail}`}
+    class="grid size-13 place-items-center rounded-full border border-line bg-ivory/95 text-coffee shadow-[0_16px_40px_-18px_rgb(58_48_43/0.55)] backdrop-blur transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-white"
+  >
+    <span class="sr-only">Écrire au salon ({salon.email})</span>
+    <Icon name="envelope-simple-light" size="1.4rem" />
+  </a>
+  <a
+    href={salon.telephone.lien}
+    class="grid size-13 place-items-center rounded-full bg-mocha-deep text-white shadow-[0_18px_40px_-18px_rgb(58_48_43/0.75)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-mocha-dark"
+  >
+    <span class="sr-only">Appeler le salon au {salon.telephone.affichage}</span>
+    <Icon name="phone-light" size="1.45rem" />
+  </a>
+</aside>
+
+<script>
+  // Sur la page d'accueil, la barre s'efface quand la section contact est à l'écran
+  // (le numéro y est déjà en grand) et revient en remontant. Elle s'efface aussi
+  // lorsqu'elle recouvrirait l'élément qui vient de recevoir le focus clavier.
+  const barre = document.querySelector<HTMLElement>('[data-contact-flottant]');
+  const cibles = [document.querySelector<HTMLElement>('#contact'), document.querySelector<HTMLElement>('footer')].filter(
+    (el): el is HTMLElement => Boolean(el)
+  );
+
+  if (barre) {
+    let masqueeParSection = false;
+    let masqueeParFocus = false;
+
+    const appliquer = () => {
+      const cacher = masqueeParSection || masqueeParFocus;
+      barre.classList.toggle('pointer-events-none', cacher);
+      barre.classList.toggle('opacity-0', cacher);
+      barre.classList.toggle('invisible', cacher);
+      barre.toggleAttribute('inert', cacher);
+    };
+
+    const chevauche = (cible: Element | null) => {
+      if (!(cible instanceof HTMLElement) || cible === document.body || barre.contains(cible)) return false;
+      const r = cible.getBoundingClientRect();
+      const b = barre.getBoundingClientRect();
+      return !(r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom);
+    };
+
+    const majFocus = () => {
+      masqueeParFocus = chevauche(document.activeElement);
+      appliquer();
+    };
+
+    let frame = 0;
+    const planifierFocus = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(majFocus);
+    };
+
+    document.addEventListener('focusin', majFocus);
+    document.addEventListener('focusout', planifierFocus);
+    window.addEventListener('scroll', planifierFocus, { passive: true });
+    window.addEventListener('resize', planifierFocus);
+    appliquer();
+
+    if (cibles.length && 'IntersectionObserver' in window) {
+      const auCentre = new Set<Element>();
+      const observateur = new IntersectionObserver(
+        (entrees) => {
+          entrees.forEach((e) => (e.isIntersecting ? auCentre.add(e.target) : auCentre.delete(e.target)));
+          // La barre s'efface quand la section contact ou le pied de page occupe le centre de l'écran.
+          masqueeParSection = auCentre.size > 0;
+          appliquer();
+        },
+        { rootMargin: '-45% 0px -45% 0px' }
+      );
+      cibles.forEach((el) => observateur.observe(el));
+    }
+  }
+</script>

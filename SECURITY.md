@@ -1,22 +1,24 @@
-# Security Policy
+# Politique de sécurité
 
-We take the security of this project seriously and appreciate your efforts to responsibly disclose vulnerabilities.
+Merci de signaler de manière responsable toute faille découverte sur ce site.
 
-## Reporting a Vulnerability
-- Email: onco.coiffure@orange.fr
-- Please include a clear description, steps to reproduce, and any potential impact.
-- We aim to acknowledge reports within 5 business days.
+## Signaler une vulnérabilité
 
-## Scope
-- Public repository content, GitHub Actions workflows, and front-end code in `src/`.
-- Third‑party services (CDNs, fonts, maps) are out of scope but we welcome heads‑up if misconfigurations are found.
+- Par e-mail : onco.coiffure@orange.fr
+- Décrivez le problème, les étapes pour le reproduire et son impact possible.
+- Nous accusons réception sous 5 jours ouvrés.
 
-## Do Not
-- Do not perform tests that could degrade service for others (no DDoS, spam, or automated scanning at high rates).
-- Do not access or modify data that isn’t yours.
+## Périmètre
 
-## Dependencies
-- Automated updates via Dependabot help keep Actions and NPM dependencies current.
-- Code scanning via GitHub CodeQL runs on pushes and pull requests.
+- Le contenu de ce dépôt public, les workflows GitHub Actions et le code du site (`src/`, `public/`, `scripts/`).
+- Les services tiers (GitHub Pages, Formspree) ne sont pas couverts, mais un signalement de mauvaise configuration est le bienvenu.
 
-Thank you for helping keep users safe!
+## À ne pas faire
+
+- Aucun test qui dégrade le service (déni de service, spam, scan automatisé à haute fréquence).
+- Aucun accès ni modification de données qui ne vous appartiennent pas.
+
+## Dépendances
+
+- Dependabot propose les mises à jour des actions GitHub et des paquets npm. Chaque pull request est construite par le workflow avant d'être fusionnée.
+- L'analyse CodeQL tourne à chaque push et chaque pull request.

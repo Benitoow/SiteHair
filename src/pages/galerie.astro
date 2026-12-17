@@ -1,0 +1,242 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import BeforeAfter from '@/components/BeforeAfter.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { salon } from '@/data/salon';
+import { schemaFilAriane } from '@/lib/schema';
+
+import imgAccueil from '@/assets/images/salon-espace-accueil.jpg';
+import imgPoste from '@/assets/images/salon-poste-coiffure.webp';
+import imgAvant from '@/assets/images/balayage-deux-tons-avant.jpg';
+import imgApres from '@/assets/images/balayage-deux-tons-apres.jpg';
+import imgCouleur1 from '@/assets/images/couleur-douce-balayage-1.jpg';
+import imgCouleur2 from '@/assets/images/couleur-douce-balayage-2.jpg';
+import imgPlatineP from '@/assets/images/platine-gris-perle-portrait.jpg';
+import imgPlatineL from '@/assets/images/platine-gris-perle-paysage.jpg';
+import imgProthese from '@/assets/images/prothese-cheveux-naturels.jpg';
+import imgEssayage from '@/assets/images/onco-protheses-essayage.webp';
+import imgAccompagnement from '@/assets/images/onco-accompagnement.jpg';
+import imgTurban1 from '@/assets/images/turban-1.jpg';
+import imgTurban2 from '@/assets/images/turban-2.jpg';
+import imgTurbans from '@/assets/images/turbans-collection.jpg';
+import imgProduits1 from '@/assets/images/produits-naturels-1.jpg';
+import imgProduits2 from '@/assets/images/produits-naturels-2.jpg';
+
+type Photo = { src: ImageMetadata; alt: string; legende: string };
+
+const groupes: { id: string; titre: string; em: string; texte: string; photos: Photo[] }[] = [
+  {
+    id: 'salon',
+    titre: 'Le',
+    em: 'salon',
+    texte: 'Un espace chaleureux et intimiste, au cœur de Valmondois.',
+    photos: [
+      { src: imgAccueil, alt: "L'espace d'accueil du salon, fauteuils en osier et pampas", legende: "L'espace d'accueil" },
+      { src: imgPoste, alt: 'Le poste de coiffage et ses miroirs ronds', legende: 'Le poste de coiffage' },
+    ],
+  },
+  {
+    id: 'realisations',
+    titre: 'Nos',
+    em: 'réalisations',
+    texte: 'Couleurs, balayages et coupes réalisés au salon.',
+    photos: [
+      { src: imgCouleur1, alt: 'Couleur douce et balayage', legende: 'Couleur douce' },
+      { src: imgCouleur2, alt: 'Balayage naturel et lumineux', legende: 'Balayage naturel' },
+      { src: imgPlatineP, alt: 'Platine et patine gris perle sur une coupe structurée', legende: 'Platine gris perle' },
+      { src: imgPlatineL, alt: 'Coupe structurée, patine gris perle', legende: 'Coupe structurée' },
+    ],
+  },
+  {
+    id: 'onco',
+    titre: 'Onco-coiffure',
+    em: 'et prothèses',
+    texte: 'Prothèses capillaires, accompagnement et collection de turbans.',
+    photos: [
+      { src: imgProthese, alt: 'Prothèse capillaire en cheveux naturels', legende: 'Prothèse en cheveux naturels' },
+      { src: imgEssayage, alt: 'Essayage de prothèses capillaires au salon', legende: 'Essayage au salon' },
+      { src: imgAccompagnement, alt: 'Modelage crânien apaisant', legende: 'Modelage crânien' },
+      { src: imgTurban1, alt: 'Turban élégant de la collection', legende: 'Turban élégant' },
+      { src: imgTurban2, alt: 'Turban drapé couleur taupe', legende: 'Turban drapé' },
+      { src: imgTurbans, alt: 'La collection de turbans présentée au salon', legende: 'La collection de turbans' },
+    ],
+  },
+  {
+    id: 'produits',
+    titre: 'Nos',
+    em: 'produits',
+    texte: "Des soins professionnels et naturels, dont les soins à l'argile.",
+    photos: [
+      { src: imgProduits1, alt: "Soins naturels et bol d'argile", legende: "Soins naturels et argile" },
+      { src: imgProduits2, alt: 'Gamme de soins capillaires du salon', legende: 'Gamme de soins' },
+    ],
+  },
+];
+
+/**
+ * Deux colonnes jusqu'à 4 photos, trois au-delà : la grille ne laisse jamais
+ * une colonne vide (avant, « Le salon » et « Nos produits » en laissaient une).
+ */
+const classePhotos = (n: number) =>
+  n >= 5
+    ? 'mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>li]:mb-5 [&>li]:break-inside-avoid'
+    : 'mt-12 columns-1 gap-5 sm:columns-2 [&>li]:mb-5 [&>li]:break-inside-avoid';
+
+const taillesPhotos = (n: number) =>
+  n >= 5 ? '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 86vw' : '(min-width: 640px) 46vw, 86vw';
+
+// Grande version de chaque photo, ouverte dans la visionneuse.
+const grandes = new Map<ImageMetadata, string>();
+for (const g of groupes) {
+  for (const p of g.photos) {
+    if (!grandes.has(p.src)) grandes.set(p.src, (await getImage({ src: p.src, width: 1600, format: 'webp' })).src);
+  }
+}
+
+/**
+ * Photos de la galerie : 720 px suffisent pour une colonne de téléphone (au lieu de 900 px),
+ * 900 px pour les écrans à haute densité sur ordinateur. La première photo (plus grand contenu
+ * peint sur mobile) est en qualité 65 et préchargée ; les suivantes en qualité 62.
+ */
+const largeursPhotos = [400, 640, 720, 900];
+const qualiteApercu = 65;
+const qualitePhotos = 58;
+const apercu = await getImage({
+  src: groupes[0].photos[0].src,
+  widths: largeursPhotos,
+  format: 'webp',
+  quality: qualiteApercu,
+});
+
+const fil = [
+  { nom: 'Accueil', href: '/' },
+  { nom: 'Galerie', href: '/galerie.html' },
+];
+---
+
+<BaseLayout
+  title="Galerie du salon à Valmondois | Aux P'tits Soins"
+  description="Le salon, nos couleurs, balayages et coupes, l'onco-coiffure, les prothèses capillaires et les turbans : la galerie d'Aux P'tits Soins à Valmondois."
+  path="/galerie.html"
+  ogImage="/og/galerie.jpg"
+  ogImageAlt="Réalisations du salon Aux P'tits Soins"
+  current="/galerie.html"
+  jsonLd={[schemaFilAriane(fil.map((f) => ({ nom: f.nom, chemin: f.href })))]}
+  preloadImage={{ href: apercu.src, srcset: apercu.srcSet.attribute, sizes: taillesPhotos(groupes[0].photos.length) }}
+>
+  <PageHero
+    eyebrow="Galerie"
+    title="Le salon <em>en images</em>"
+    lead="Notre salon, nos réalisations, l'onco-coiffure et nos produits. Ouvrez une photo pour l'agrandir."
+    fil={fil}
+  >
+    <a href={salon.telephone.lien} class="btn btn-primary">
+      <Icon name="phone-light" size="1.15em" />
+      Appeler le salon
+    </a>
+    <a href="/coiffure.html" class="btn btn-outline">Voir les tarifs</a>
+  </PageHero>
+
+  <nav
+    aria-label="Catégories de la galerie"
+    class="sticky top-[4.5rem] z-30 border-y border-line bg-ivory/90 backdrop-blur-md lg:top-20"
+  >
+    <div class="container-site flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {groupes.map((g) => <a href={`#${g.id}`} class="chip flex-none">{g.titre} {g.em}</a>)}
+    </div>
+  </nav>
+
+  {
+    groupes.map((g, i) => (
+      <section id={g.id} class:list={['section scroll-mt-32', i % 2 === 1 && 'bg-ivory-deep']} aria-labelledby={`titre-${g.id}`}>
+        <div class="container-site">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 id={`titre-${g.id}`} data-reveal class="display-2">
+              {g.titre} <em>{g.em}</em>
+            </h2>
+            <p data-reveal class="max-w-sm text-taupe sm:text-right">{g.texte}</p>
+          </div>
+
+          {g.id === 'realisations' && (
+            <div class="mt-12 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+              <div data-reveal class="mx-auto w-full max-w-md">
+                <BeforeAfter avant={imgAvant} apres={imgApres} legende="Balayage deux tons, patine et soin à la kératine" />
+              </div>
+              <div data-reveal>
+                <p class="eyebrow">Avant / après</p>
+                <h3 class="display-3 mt-4">
+                  Un balayage <em>deux tons</em>
+                </h3>
+                <p class="mt-4 max-w-md text-taupe">
+                  Faites glisser le curseur pour comparer : balayage deux tons, patine et soin à la kératine.
+                </p>
+              </div>
+            </div>
+          )}
+
+          <ul class={classePhotos(g.photos.length)}>
+            {g.photos.map((p, j) => (
+              <li data-reveal>
+                <a
+                  href={grandes.get(p.src)}
+                  data-lightbox
+                  data-legende={p.legende}
+                  aria-label={`${p.legende} : ouvrir la photo en grand — ${p.alt}`}
+                  class="group relative block overflow-hidden rounded-[1.5rem] bg-ivory-deep"
+                >
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    widths={largeursPhotos}
+                    quality={i === 0 && j === 0 ? qualiteApercu : qualitePhotos}
+                    sizes={taillesPhotos(g.photos.length)}
+                    loading={i === 0 && j === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={i === 0 && j === 0 ? 'high' : undefined}
+                    class="h-auto w-full transition-transform duration-[1400ms] ease-[var(--ease-soft)] group-hover:scale-[1.03]"
+                  />
+                  <span aria-hidden="true" class="legende-photo pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-full bg-ivory/95 px-4 py-2 text-sm text-coffee shadow-[0_10px_24px_-14px_rgb(58_48_43/0.55)] backdrop-blur">
+                    <span class="truncate">{p.legende}</span>
+                    <Icon name="arrows-out-simple-light" size="1.1rem" class="flex-none" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand
+    titre="Envie d'une <em>nouvelle coiffure</em>&nbsp;?"
+    texte="Coupe, couleur, balayage ou soin : prenez rendez-vous avec Sandrine."
+  />
+
+  <Lightbox />
+</BaseLayout>
+
+<style>
+  /* Sur téléphone il n'y a pas de survol : la légende de chaque photo reste visible. */
+  .legende-photo {
+    opacity: 1;
+    transition: opacity 0.4s var(--ease-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .legende-photo {
+      opacity: 0;
+    }
+    .group:hover .legende-photo,
+    .group:focus-visible .legende-photo {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import '@/scripts/chips-nav';
+</script>

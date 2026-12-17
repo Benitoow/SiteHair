@@ -1,0 +1,46 @@
+---
+/**
+ * Icône du pack Phosphor (licence MIT), insérée en SVG au moment du build : aucune requête externe.
+ * Nom = nom Phosphor avec la graisse, ex. « scissors-light », « star-fill ».
+ * Catalogue : https://phosphoricons.com — graisse « light » par défaut sur tout le site.
+ * Règle du projet : ne jamais dessiner une icône à la main, toujours passer par ce composant.
+ */
+import { icons } from '@iconify-json/ph';
+
+interface Props {
+  name: string;
+  size?: string | number;
+  class?: string;
+  /** Texte lu par les lecteurs d'écran. Sans label, l'icône est décorative. */
+  label?: string;
+}
+
+const { name, size = '1em', class: className, label } = Astro.props;
+
+type IconData = { body: string; width?: number; height?: number };
+const set = icons as unknown as {
+  icons: Record<string, IconData>;
+  aliases?: Record<string, { parent: string }>;
+  width?: number;
+  height?: number;
+};
+
+const data = set.icons[name] ?? (set.aliases?.[name] ? set.icons[set.aliases[name].parent] : undefined);
+if (!data) throw new Error(`Icône Phosphor introuvable : « ${name} »`);
+const w = data.width ?? set.width ?? 256;
+const h = data.height ?? set.height ?? 256;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${w} ${h}`}
+  width={size}
+  height={size}
+  fill="currentColor"
+  class={className}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={data.body}
+/>

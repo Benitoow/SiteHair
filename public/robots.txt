@@ -1,0 +1,7 @@
+# Aux P'tits Soins Coiffure — tout le site est public, y compris pour les agents IA.
+# Résumé factuel destiné aux modèles et aux moteurs : https://auxptitsoinscoiffure.fr/llms.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://auxptitsoinscoiffure.fr/sitemap-index.xml

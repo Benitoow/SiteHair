@@ -1,0 +1,73 @@
+---
+/**
+ * Parallaxe à plusieurs couches, adaptée du composant 21st.dev « Parallax Scrolling » (Osmo).
+ * Version Astro + GSAP : même principe que l'île React d'origine (chaque couche file à sa
+ * propre vitesse au défilement), mais sans envoyer React au navigateur.
+ * Les attributs data-parallax-layer / data-parallax-title sont animés par src/scripts/motion.ts.
+ */
+export type ParallaxLayer = {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Amplitude du déplacement, en % de la hauteur de la couche. Plus c'est grand, plus elle file vite. */
+  depth: number;
+  /** Position et taille de la couche (classes Tailwind). */
+  className: string;
+};
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  /** Fin du titre, affichée en italique. */
+  titleEm?: string;
+  text?: string;
+  layers: ParallaxLayer[];
+  className?: string;
+}
+const { id, eyebrow, title, titleEm, text, layers, className } = Astro.props;
+---
+<section id={id} class:list={['relative scroll-mt-20 overflow-hidden', className]} aria-label="Le salon en images">
+  <div
+    class="relative mx-auto grid max-w-[92rem] grid-cols-2 gap-4 px-5 py-20 sm:gap-6 sm:px-8 md:block md:h-[min(104vh,64rem)] md:min-h-[44rem] md:px-0 md:py-0"
+  >
+    <div
+      data-parallax-title
+      class="col-span-2 mb-6 text-center md:absolute md:inset-x-0 md:top-1/2 md:z-10 md:mx-auto md:mb-0 md:max-w-[36rem] md:-translate-y-1/2 lg:max-w-[40rem]"
+    >
+      {eyebrow && <p class="eyebrow justify-center">{eyebrow}</p>}
+      <h2 class="display-1 mt-5 [text-shadow:0_2px_30px_rgb(246_244_236/0.9)]">
+        {title} {titleEm && <em>{titleEm}</em>}
+      </h2>
+      {text && <p class="lead mx-auto mt-6 max-w-[30rem]">{text}</p>}
+      {
+        Astro.slots.has('default') && (
+          <div class="mt-7">
+            <slot />
+          </div>
+        )
+      }
+    </div>
+
+    {
+      layers.map((layer) => (
+        <div data-parallax-layer={layer.depth} class:list={['relative md:absolute', layer.className]}>
+          <img
+            src={layer.src}
+            srcset={layer.srcSet}
+            sizes={layer.sizes}
+            alt={layer.alt}
+            width={layer.width}
+            height={layer.height}
+            loading="lazy"
+            decoding="async"
+            class="size-full rounded-[1.6rem] object-cover shadow-[0_40px_70px_-40px_rgb(58_48_43/0.55)]"
+          />
+        </div>
+      ))
+    }
+  </div>
+</section>

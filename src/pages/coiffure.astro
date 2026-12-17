@@ -1,0 +1,237 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import PriceList from '@/components/PriceList.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { anneeTarifs, categorie, noteDevis } from '@/data/tarifs';
+import { salon } from '@/data/salon';
+import { schemaFilAriane } from '@/lib/schema';
+import { largeursHero, qualiteHero, sizesHero } from '@/lib/images';
+
+import imgHero from '@/assets/images/platine-gris-perle-paysage.jpg';
+import imgFemme from '@/assets/images/coiffure-femme.webp';
+import imgHomme from '@/assets/images/coiffure-homme.webp';
+import imgEnfant from '@/assets/images/coiffure-enfant.webp';
+import imgApres from '@/assets/images/balayage-deux-tons-apres.jpg';
+import imgPlatinePortrait from '@/assets/images/platine-gris-perle-portrait.jpg';
+import imgCouleur1 from '@/assets/images/couleur-douce-balayage-1.jpg';
+import imgTurban from '@/assets/images/turban-1.jpg';
+
+const sections = [
+  {
+    cat: categorie('femme'),
+    image: imgFemme,
+    alt: 'Cheveux longs aux reflets cuivrés et lumineux',
+    intro:
+      "Coupe, brushing, couleur, balayage, mèches papier et soins, avec les conseils d'une coiffeuse visagiste. Les tarifs varient selon la longueur des cheveux.",
+  },
+  {
+    cat: categorie('homme'),
+    image: imgHomme,
+    alt: 'Coupe homme aux ciseaux',
+    intro: 'Coupe et barbe : un moment simple et soigné.',
+  },
+  {
+    cat: categorie('enfant'),
+    image: imgEnfant,
+    alt: 'Coupe enfant au salon',
+    intro: 'Des coupes adaptées aux plus jeunes, dans le calme du salon.',
+  },
+];
+
+const realisations = [
+  { src: imgApres, alt: 'Balayage deux tons, patine et soin à la kératine', legende: 'Balayage deux tons et patine' },
+  { src: imgPlatinePortrait, alt: 'Platine et patine gris perle sur une coupe structurée', legende: 'Platine gris perle' },
+  { src: imgCouleur1, alt: 'Couleur douce et balayage', legende: 'Couleur douce' },
+  { src: imgTurban, alt: 'Turban de la collection du salon', legende: 'Turbans et accessoires' },
+];
+
+const fil = [
+  { nom: 'Accueil', href: '/' },
+  { nom: 'Coiffure & tarifs', href: '/coiffure.html' },
+];
+
+// Photo de héros préchargée : elle est le plus grand contenu peint sur la page.
+const heroImage = await getImage({ src: imgHero, widths: largeursHero(imgHero), format: 'webp', quality: qualiteHero });
+---
+
+<BaseLayout
+  title="Coiffure et tarifs 2027 à Valmondois | Aux P'tits Soins"
+  description="Tarifs 2027 à Valmondois : coupe, couleur, balayage, mèches papier, soins, barbe et coupes enfant, pour cheveux courts, mi-longs et longs."
+  path="/coiffure.html"
+  ogImage="/og/coiffure.jpg"
+  ogImageAlt="Couleur douce et balayage réalisés au salon Aux P'tits Soins"
+  current="/coiffure.html"
+  jsonLd={[schemaFilAriane(fil.map((f) => ({ nom: f.nom, chemin: f.href })))]}
+  preloadImage={{ href: heroImage.src, srcset: heroImage.srcSet.attribute, sizes: sizesHero }}
+>
+  <PageHero
+    eyebrow="Coiffure femme, homme et enfant"
+    title="Coiffure &amp; <em>tarifs</em> à Valmondois"
+    lead={`Coupe, couleur, balayage, soins : des prestations sur mesure, avec les conseils d'une coiffeuse visagiste expérimentée. Voici les tarifs ${anneeTarifs}, pour cheveux courts, mi-longs et longs.`}
+    image={imgHero}
+    imageAlt="Coupe structurée et patine gris perle réalisées au salon"
+    imagePosition="50% 42%"
+    fil={fil}
+  >
+    <a href="#tarifs" class="btn btn-light">
+      Voir les tarifs {anneeTarifs}
+      <Icon name="arrow-down-light" size="1.1em" />
+    </a>
+    <a href={salon.telephone.lien} class="btn btn-ghost-light">
+      <Icon name="phone-light" size="1.15em" />
+      Appeler le salon
+    </a>
+    <a href="/#contact" class="btn btn-ghost-light">Demander un devis</a>
+  </PageHero>
+
+  <nav
+    aria-label="Catégories de tarifs"
+    class="sticky top-[4.5rem] z-30 border-y border-line bg-ivory/90 backdrop-blur-md lg:top-20"
+  >
+    <div class="container-site flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {sections.map((s) => <a href={`#${s.cat.id}`} class="chip flex-none">{s.cat.titre}</a>)}
+      <a href="/protheses-capillaires.html#tarifs" class="chip flex-none">
+        Voir l'onco-coiffure <Icon name="arrow-up-right-light" size="0.95em" />
+      </a>
+    </div>
+  </nav>
+
+  <div id="tarifs" class="scroll-mt-32">
+    {
+      sections.map((s, i) => (
+        <section
+          id={s.cat.id}
+          class:list={['section scroll-mt-32', i % 2 === 1 && 'bg-ivory-deep']}
+          aria-labelledby={`titre-${s.cat.id}`}
+        >
+          <div class="container-site grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+            <div class="lg:sticky lg:top-40 lg:self-start">
+              <p data-reveal class="eyebrow">Tarifs {anneeTarifs}</p>
+              <h2 id={`titre-${s.cat.id}`} data-reveal class="display-2 mt-5">
+                {s.cat.titre}
+                {s.cat.sousTitre && (
+                  <>
+                    {' '}
+                    <em class="block text-[0.55em] leading-tight">{s.cat.sousTitre.toLowerCase()}</em>
+                  </>
+                )}
+              </h2>
+              <p data-reveal class="mt-5 max-w-sm text-taupe">{s.intro}</p>
+              {s.cat.notes?.length ? (
+                <p data-reveal class="mt-3 max-w-sm text-sm text-taupe">
+                  {s.cat.notes.map((n) => (
+                    <span class="block">* {n}</span>
+                  ))}
+                </p>
+              ) : null}
+              <div data-reveal class="mt-9 hidden aspect-[4/3] overflow-hidden rounded-[1.75rem] sm:block lg:aspect-[5/4]">
+                <Image
+                  src={s.image}
+                  alt={s.alt}
+                  widths={[400, 640, 900]}
+                  sizes="(min-width: 1024px) 26rem, 90vw"
+                  class="size-full object-cover"
+                  data-parallax-image
+                />
+              </div>
+            </div>
+
+            <div>
+              <div data-reveal class="rounded-[2rem] border border-line bg-white p-6 sm:p-10">
+                {s.cat.tiers?.length ? (
+                  <fieldset class="tier-fieldset">
+                    <legend class="mb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-taupe">
+                      Longueur des cheveux
+                    </legend>
+                    <div class="tier-group">
+                      {s.cat.tiers.map((t, j) => (
+                        <Fragment>
+                          <input
+                            type="radio"
+                            name={`tier-${s.cat.id}`}
+                            id={`tier-${s.cat.id}-${t.id}`}
+                            class="tier-radio"
+                            checked={j === 0}
+                          />
+                          <label for={`tier-${s.cat.id}-${t.id}`} class="tier-label">
+                            <Icon name="check-light" size="1.05em" class="tier-check" />
+                            {t.titreCourt}
+                          </label>
+                        </Fragment>
+                      ))}
+                      <div class="tier-panels">
+                        {s.cat.tiers.map((t) => (
+                          <div class="tier-panel" data-pour={t.id}>
+                            <PriceList categorie={s.cat} tier={t.id} />
+                            <p class="mt-8 border-t border-line pt-5 text-sm text-taupe">* {t.note} Prix TTC.</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </fieldset>
+                ) : (
+                  <>
+                    <PriceList categorie={s.cat} />
+                    <p class="mt-8 border-t border-line pt-5 text-sm text-taupe">Prix TTC.</p>
+                  </>
+                )}
+              </div>
+
+              {s.cat.id === 'femme' && (
+                <div data-reveal class="mt-6 flex flex-col gap-5 rounded-[2rem] bg-blush-soft p-7 sm:flex-row sm:items-center sm:p-9">
+                  <span class="grid size-14 flex-none place-items-center rounded-full bg-white text-mocha-deep">
+                    <Icon name="calendar-check-light" size="1.7rem" />
+                  </span>
+                  <div class="flex-1">
+                    <h3 class="font-display text-[1.7rem] leading-tight">Un devis personnalisé</h3>
+                    <p class="mt-2 text-coffee/85">{noteDevis}</p>
+                  </div>
+                  <a href="/#contact" class="btn btn-primary flex-none">Demander un devis</a>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="section" aria-labelledby="titre-realisations">
+    <div class="container-site">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p data-reveal class="eyebrow">Réalisations</p>
+          <h2 id="titre-realisations" data-reveal class="display-2 mt-5">Le savoir-faire <em>du salon</em></h2>
+        </div>
+        <a data-reveal href="/galerie.html" class="link-arrow">
+          Toute la galerie <Icon name="arrow-right-light" size="1.05em" />
+        </a>
+      </div>
+      <ul class="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        {
+          realisations.map((r, i) => (
+            <li data-reveal class:list={[i % 2 === 1 && 'lg:translate-y-10']}>
+              <figure>
+                <div class="aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-ivory-deep">
+                  <Image src={r.src} alt={r.alt} widths={[320, 520]} sizes="(min-width: 1024px) 22vw, 45vw" class="size-full object-cover" />
+                </div>
+                <figcaption class="mt-3 text-sm text-taupe">{r.legende}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Une envie, une question&nbsp;? <em>Parlons-en</em>"
+    texte="Coupe, couleur ou soin : le plus simple est d'appeler le salon pour convenir d'un rendez-vous ou demander un devis."
+  />
+  <script>
+    import '@/scripts/chips-nav';
+  </script>
+</BaseLayout>

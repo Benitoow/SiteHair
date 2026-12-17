@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { salon } from '@/data/salon';
+
+interface Props {
+  titre: string;
+  texte: string;
+}
+const { titre, texte } = Astro.props;
+---
+
+<section class="section-tight">
+  <div class="container-site">
+    <div
+      data-reveal
+      class="relative overflow-hidden rounded-[2.25rem] bg-ivory-deep px-7 py-14 text-center sm:px-12 lg:px-20 lg:py-20"
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 left-1/2 size-[28rem] -translate-x-1/2 rounded-full bg-blush/40 blur-3xl"></div>
+      <div class="relative mx-auto max-w-2xl">
+        <h2 class="display-2" set:html={titre} />
+        <p class="lead mx-auto mt-5">{texte}</p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <a href={salon.telephone.lien} class="btn btn-primary">
+            <Icon name="phone-light" size="1.15em" />
+            {salon.telephone.affichage}
+          </a>
+          <a href="/#contact" class="btn btn-outline">
+            Écrire au salon
+            <Icon name="arrow-right-light" size="1.1em" class="btn-arrow" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

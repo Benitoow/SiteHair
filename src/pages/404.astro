@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+---
+
+<BaseLayout
+  title="Page introuvable | Aux P'tits Soins Coiffure"
+  description="Cette page n'existe pas ou a changé d'adresse."
+  path="/404.html"
+  noindex
+>
+  <section class="relative overflow-hidden pb-28 pt-40 lg:pb-40 lg:pt-52">
+    <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-10 size-[34rem] -translate-x-1/2 rounded-full bg-blush-soft blur-3xl"></div>
+    <div class="container-site relative text-center">
+      <p aria-hidden="true" class="font-display text-[clamp(6rem,4rem+10vw,12rem)] italic leading-none text-mocha">404</p>
+      <h1 class="display-2 mt-4">Cette page <em>s'est envolée</em></h1>
+      <p class="lead mx-auto mt-6">Elle n'existe pas ou a changé d'adresse. Voici de quoi retrouver votre chemin.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+        <a href="/coiffure.html" class="btn btn-outline">Coiffure &amp; tarifs</a>
+        <a href="/#contact" class="btn btn-outline">
+          Contact <Icon name="arrow-right-light" size="1.1em" class="btn-arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

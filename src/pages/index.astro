@@ -1,0 +1,319 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import ReperesPartenaires from '@/components/ReperesPartenaires.astro';
+import Testimonials from '@/components/Testimonials.astro';
+import Faq from '@/components/Faq.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import { faqAccueil } from '@/data/faq';
+import { schemaFaq } from '@/lib/schema';
+import ParallaxSection from '@/components/ParallaxSection.astro';
+import { salon } from '@/data/salon';
+import { noteGoogle } from '@/data/avis';
+import { anneeTarifs, formatPrix, noteApercu, noteDevis, prestationsApercu, prixPrestation } from '@/data/tarifs';
+import { largeursHero, qualiteHero, sizesHero } from '@/lib/images';
+
+import imgSalon from '@/assets/images/salon-espace-accueil.jpg';
+import imgCouleur1 from '@/assets/images/couleur-douce-balayage-1.jpg';
+import imgCouleur2 from '@/assets/images/couleur-douce-balayage-2.jpg';
+import imgOnco from '@/assets/images/onco-accompagnement.jpg';
+import imgTurban from '@/assets/images/turban-2.jpg';
+import imgProduits from '@/assets/images/produits-naturels-1.jpg';
+import imgPlatine from '@/assets/images/platine-gris-perle-paysage.jpg';
+import imgPoste from '@/assets/images/salon-poste-coiffure.webp';
+import imgProthese from '@/assets/images/prothese-cheveux-naturels.jpg';
+
+/** Photo de héros : préchargée dans le <head> pour peindre le plus grand contenu plus tôt. */
+const heroImage = await getImage({ src: imgSalon, widths: largeursHero(imgSalon), format: 'webp', quality: qualiteHero });
+
+/** Une couche de la parallaxe : photo optimisée + profondeur + placement. */
+type ParallaxLayer = {
+  src: string;
+  srcSet: string;
+  sizes: string;
+  alt: string;
+  width: number;
+  height: number;
+  depth: number;
+  className: string;
+};
+
+/** Prépare une photo optimisée (webp, plusieurs largeurs) pour la parallaxe du salon.
+ *  Poids maîtrisé : 360 px suffisent sur téléphone (46 vw), 760 px pour les écrans denses. */
+async function couche(src: ImageMetadata, alt: string, depth: number, className: string): Promise<ParallaxLayer> {
+  const img = await getImage({ src, widths: [240, 360, 520, 760], format: 'webp', quality: 58 });
+  return {
+    src: img.src,
+    srcSet: img.srcSet.attribute,
+    sizes: '(min-width: 768px) 22vw, 46vw',
+    alt,
+    width: 760,
+    height: Math.round((760 * src.height) / src.width),
+    depth,
+    className,
+  };
+}
+
+// Composition : six photos réelles autour du titre, chacune à sa profondeur.
+// Sur mobile, quatre photos en grille (les deux petites sont masquées).
+const couches = await Promise.all([
+  couche(imgCouleur2, 'Couleur douce et balayage réalisés au salon', 20, 'aspect-[3/4] md:left-[4%] md:top-[9%] md:w-[18%]'),
+  couche(imgPoste, 'Poste de coiffage du salon', 62, 'hidden md:block md:aspect-[3/4] md:left-[27%] md:top-[3%] md:w-[10.5%]'),
+  couche(imgProthese, 'Prothèse capillaire en cheveux naturels', 78, 'hidden md:block md:aspect-[3/4] md:right-[26%] md:top-[1%] md:w-[10%]'),
+  couche(imgTurban, 'Turban de la collection du salon', 36, 'aspect-[3/4] md:right-[5%] md:top-[8%] md:w-[15%]'),
+  couche(imgProduits, "Soins naturels et bol d'argile utilisés au salon", 50, 'aspect-square md:bottom-[6%] md:left-[9%] md:w-[15%]'),
+  couche(imgPlatine, 'Platine et patine gris perle sur une coupe structurée', 28, 'aspect-[4/3] md:bottom-[10%] md:right-[2%] md:w-[23%]'),
+]);
+
+const engagements = [
+  {
+    icone: 'hand-heart-light',
+    titre: 'Accompagnement humain',
+    texte: 'Un suivi personnalisé et bienveillant, surtout pour les parcours de soins difficiles.',
+  },
+  {
+    icone: 'seal-check-light',
+    titre: 'Démarches simplifiées',
+    texte: 'Des explications claires sur la prescription, les classes de prothèses et la prise en charge possible.',
+  },
+  {
+    icone: 'house-line-light',
+    titre: 'Cadre intimiste',
+    texte: 'Un salon de village cosy et chaleureux, loin des grandes enseignes impersonnelles.',
+  },
+  {
+    icone: 'scissors-light',
+    titre: 'Expérience professionnelle',
+    texte: `${salon.coiffeuse}, coiffeuse visagiste expérimentée.`,
+  },
+];
+
+const apercu = prestationsApercu();
+---
+
+<BaseLayout
+  title="Coiffure et prothèses capillaires à Valmondois | Aux P'tits Soins"
+  description="Coiffure femme, homme et enfant, onco-coiffure et prothèses capillaires médicales à Valmondois (95), avec Sandrine, coiffeuse visagiste."
+  path="/"
+  current="/"
+  jsonLd={[schemaFaq(faqAccueil)]}
+  preloadImage={{ href: heroImage.src, srcset: heroImage.srcSet.attribute, sizes: sizesHero }}
+>
+  <!-- ═════════ Accueil : photo pleine largeur, texte posé dessus ═════════ -->
+  <section class="on-dark relative isolate overflow-hidden bg-coffee-night">
+    <div class="absolute inset-0 -z-10">
+      <Image
+        src={imgSalon}
+        alt="L'espace d'accueil du salon : fauteuils en osier, pampas et lumière douce"
+        widths={largeursHero(imgSalon)}
+        quality={qualiteHero}
+        format="webp"
+        width={1600}
+        height={1200}
+        sizes={sizesHero}
+        loading="eager"
+        fetchpriority="high"
+        class="size-full object-cover object-[60%_center] lg:object-center"
+        style="transform: translateY(-10%) scale(1.26)"
+        data-parallax-image
+        data-parallax-course="10"
+        data-parallax-start="top top"
+      />
+      <!-- Voile de base renforcé sur mobile et tablette, où le texte occupe toute la largeur. -->
+      <div class="absolute inset-0 bg-coffee-night/40 lg:hidden" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-coffee-night/95 via-coffee-night/78 to-coffee-night/30" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-coffee-night via-coffee-night/20 to-coffee-night/25" aria-hidden="true"></div>
+    </div>
+
+    <div
+      class="container-site relative flex min-h-[38rem] flex-col justify-center pb-16 pt-28 sm:min-h-[42rem] lg:min-h-[48rem] lg:pb-28 lg:pt-40"
+    >
+      <div class="max-w-2xl lg:max-w-3xl">
+        <p class="eyebrow hero-in">Salon de coiffure · {salon.adresse.ville}</p>
+        <h1 class="display-1 hero-rise mt-7 [animation-delay:60ms] !text-[clamp(2.6rem,1.2rem+4.2vw,4.75rem)]">
+          Salon de coiffure &amp; <em>prothèses capillaires</em> à {salon.adresse.ville}
+        </h1>
+        <p class="lead hero-in mt-7 max-w-xl [animation-delay:140ms]">
+          Coiffure femme, homme et enfant, onco-coiffure et prothèses capillaires médicales, avec {salon.coiffeuse}, coiffeuse
+          visagiste, dans un cadre intimiste.
+        </p>
+        <div class="hero-in mt-10 flex flex-wrap gap-3 [animation-delay:220ms]">
+          <a href={salon.telephone.lien} class="btn btn-light">
+            <Icon name="phone-light" size="1.15em" />
+            Appeler le salon
+          </a>
+          <a href="/coiffure.html" class="btn btn-ghost-light">
+            <Icon name="scissors-light" size="1.15em" />
+            Coiffure &amp; tarifs
+          </a>
+          <a href="/protheses-capillaires.html" class="btn btn-ghost-light">
+            <Icon name="hand-heart-light" size="1.15em" />
+            Prothèses &amp; onco-coiffure
+          </a>
+        </div>
+        <ul class="hero-in mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[0.95rem] text-linen/85 [animation-delay:300ms]">
+          <li class="flex items-center gap-2"><Icon name="clock-light" size="1.2em" class="text-blush" />{salon.horaires.court}</li>
+          <li class="flex items-center gap-2"><Icon name="map-pin-light" size="1.2em" class="text-blush" />{salon.adresse.rue}</li>
+          <li class="hidden sm:block">
+            <a href={salon.telephone.lien} class="flex items-center gap-2 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">
+              <Icon name="phone-light" size="1.2em" class="text-blush" />{salon.telephone.affichage}
+            </a>
+          </li>
+          <li class="hidden items-center gap-2 sm:flex"><Icon name="star-fill" size="1.1em" class="text-blush" />{noteGoogle.valeur}/{noteGoogle.sur} sur Google</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ReperesPartenaires class="pt-8 pb-12 lg:pt-10 lg:pb-16" />
+
+  <!-- ═════════ Deux univers ═════════ -->
+  <section class="section" aria-labelledby="titre-univers">
+    <div class="container-site">
+      <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div>
+          <p data-reveal class="eyebrow">Deux univers, un même accueil</p>
+          <h2 id="titre-univers" data-reveal class="display-2 mt-5">Comment pouvons&#8209;nous <em>vous aider</em>&nbsp;?</h2>
+        </div>
+        <p data-reveal class="lead lg:justify-self-end">
+          Pour une coupe, une couleur ou un soin, comme pour un accompagnement pendant un traitement, vous êtes accueilli(e) avec la
+          même attention.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2">
+        {
+          [
+            {
+              href: '/coiffure.html',
+              image: imgCouleur1,
+              alt: 'Couleur douce et balayage réalisés au salon',
+              num: '01',
+              titre: 'Coiffure',
+              texte: 'Coupe, brushing, couleur, balayage, mèches papier et soins, pour femmes, hommes et enfants.',
+              lien: 'Prestations et tarifs',
+            },
+            {
+              href: '/protheses-capillaires.html',
+              image: imgOnco,
+              alt: 'La coiffeuse du salon accompagne une cliente',
+              num: '02',
+              titre: 'Prothèses & onco-coiffure',
+              texte: "Un accompagnement doux avant, pendant et après la perte de cheveux, sur prescription.",
+              lien: "Découvrir l'accompagnement",
+            },
+          ].map((u) => (
+            <a data-reveal href={u.href} class="group block overflow-hidden rounded-[2rem] border border-line bg-white">
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <Image
+                  src={u.image}
+                  alt={u.alt}
+                  widths={[480, 720, 960]}
+                  quality={55}
+                  sizes="(min-width: 768px) 46vw, 92vw"
+                  class="size-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+                />
+              </div>
+              <div class="flex items-end justify-between gap-6 p-7 sm:p-9">
+                <div>
+                  <span class="text-xs font-semibold tracking-[0.2em] text-mocha-deep" aria-hidden="true">{u.num}</span>
+                  <h3 class="display-3 mt-2">{u.titre}</h3>
+                  <p class="mt-3 max-w-md text-taupe">{u.texte}</p>
+                  <span class="link-arrow mt-5">
+                    {u.lien}
+                    <Icon name="arrow-right-light" size="1.05em" />
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ Parallaxe (Astro + GSAP, aucun JS React envoyé) ═════════ -->
+  <ParallaxSection
+    id="le-salon"
+    className="bg-ivory-deep"
+    eyebrow="Le salon"
+    title="Un salon de village, des soins"
+    titleEm="sur mesure"
+    text="Couleurs douces, balayages lumineux, soins à l'argile et turbans choisis avec soin : chaque rendez-vous prend le temps qu'il faut."
+    layers={couches}
+  >
+    <a href="/galerie.html" class="link-arrow">Voir la galerie <Icon name="arrow-right-light" size="1.05em" /></a>
+  </ParallaxSection>
+
+  <!-- ═════════ Engagements ═════════ -->
+  <section class="section" aria-labelledby="titre-engagements">
+    <div class="container-site">
+      <p data-reveal class="eyebrow">Notre engagement</p>
+      <h2 id="titre-engagements" data-reveal class="display-2 mt-5 max-w-3xl">Pourquoi nous <em>choisir</em></h2>
+      <ul class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          engagements.map((e) => (
+            <li data-reveal class="border-t border-line pt-8">
+              <span class="grid size-14 place-items-center rounded-full bg-blush-soft text-mocha-deep">
+                <Icon name={e.icone} size="1.75rem" />
+              </span>
+              <h3 class="mt-6 text-[1.1rem] font-semibold text-coffee">{e.titre}</h3>
+              <p class="mt-2 text-[0.98rem] text-taupe">{e.texte}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ Aperçu des tarifs ═════════ -->
+  <section class="section bg-ivory-deep" aria-labelledby="titre-tarifs">
+    <div class="container-site grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+      <div>
+        <p data-reveal class="eyebrow">Tarifs {anneeTarifs}</p>
+        <h2 id="titre-tarifs" data-reveal class="display-2 mt-5">Quelques repères <em>de prix</em></h2>
+        <ul data-reveal class="price-list mt-10">
+          {
+            apercu.map((p) => (
+              <li class="price-row">
+                <span class="price-name">
+                  <span class="mr-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-mocha-deep">{p.categorie}</span>
+                  {p.nom}
+                </span>
+                <span class="price-value">{formatPrix(prixPrestation(p, 'courts') as number)}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p data-reveal class="mt-5 text-sm text-taupe">* {noteApercu} Prix TTC.</p>
+        <div data-reveal class="mt-9">
+          <a href="/coiffure.html" class="btn btn-outline">
+            Voir tous les tarifs
+            <Icon name="arrow-right-light" size="1.1em" class="btn-arrow" />
+          </a>
+        </div>
+      </div>
+
+      <div data-reveal class="self-start rounded-[2rem] bg-white p-8 shadow-[0_40px_80px_-50px_rgb(83_70_64/0.45)] sm:p-10 lg:mt-24">
+        <span class="grid size-14 place-items-center rounded-full bg-blush-soft text-mocha-deep">
+          <Icon name="calendar-check-light" size="1.75rem" />
+        </span>
+        <h3 class="display-3 mt-6">Un devis <em>personnalisé</em></h3>
+        <p class="mt-4 text-taupe">{noteDevis}</p>
+        <p class="mt-4 text-taupe">Prothèses capillaires médicales : devis sur demande, selon votre prescription.</p>
+        <a href="#contact" class="btn btn-primary mt-8">
+          Demander un devis
+          <Icon name="arrow-right-light" size="1.1em" class="btn-arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <Faq items={faqAccueil} titre="Ce qu'on nous demande souvent" fond />
+
+  <ContactSection />
+</BaseLayout>

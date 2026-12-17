@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { salon } from '@/data/salon';
+import { editeur, hebergeur, mediateur, tva } from '@/data/legal';
+import imgMediateur from '@/assets/images/mediateur-cm2c.jpg';
+
+const derniereMiseAJour = 'décembre 2026';
+
+const fil = [
+  { nom: 'Accueil', href: '/' },
+  { nom: 'Mentions légales', href: '/mentions-legales.html' },
+];
+---
+
+<BaseLayout
+  title="Mentions légales et données personnelles | Aux P'tits Soins Coiffure"
+  description="Mentions légales, identification de l'éditeur, médiateur de la consommation, hébergement, propriété intellectuelle et protection des données personnelles du site d'Aux P'tits Soins Coiffure à Valmondois."
+  path="/mentions-legales.html"
+>
+  <PageHero eyebrow="Informations légales" title="Mentions légales <em>et données personnelles</em>" lead="Qui édite ce site, qui l'héberge, comment le médiateur de la consommation peut être saisi et comment vos données sont traitées." fil={fil} />
+
+  <section class="pb-24 lg:pb-32">
+    <div class="container-site">
+      <div class="prose-site">
+        <h2 id="editeur">1. Éditeur du site</h2>
+        <dl>
+          <dt>Éditeur</dt><dd>{editeur.entrepreneur}, nom d'usage {editeur.nomUsage}, entrepreneure individuelle</dd>
+          <dt>Dénomination</dt><dd>{editeur.denomination}</dd>
+          <dt>Enseigne</dt><dd>{editeur.enseigne} (nom commercial&nbsp;: {editeur.nomCommercial})</dd>
+          <dt>Forme juridique</dt><dd>{editeur.formeJuridique}, {editeur.qualite.toLowerCase()}</dd>
+          <dt>Activités</dt><dd>{editeur.activites.join(' ; ')}</dd>
+          <dt>Adresse</dt><dd>{salon.adresse.rue}, {salon.adresse.codePostal} {salon.adresse.ville}, France</dd>
+          <dt>Téléphone</dt><dd><a href={salon.telephone.lien}>{salon.telephone.affichage}</a></dd>
+          <dt>E-mail</dt><dd><a href={`mailto:${salon.email}`}>{salon.email}</a></dd>
+          <dt>Directrice de la publication</dt><dd>{editeur.directricePublication}</dd>
+          <dt>Immatriculation au RNE</dt><dd>Numéro SIREN {editeur.siren}, immatriculée le {editeur.immatriculationRne} au Registre national des entreprises</dd>
+          <dt>SIRET (établissement principal)</dt><dd>{editeur.siret}</dd>
+          <dt>Code APE</dt><dd>{editeur.codeApe} — {editeur.codeApeLibelle} (code APRM&nbsp;: {editeur.codeAprm} — {editeur.codeAprmLibelle})</dd>
+          {
+            tva && (
+              <Fragment>
+                <dt>TVA</dt><dd>{tva.libelle}</dd>
+              </Fragment>
+            )
+          }
+        </dl>
+        <p>Entreprise immatriculée au Registre national des entreprises (RNE).</p>
+
+        <h2 id="hebergement">2. Hébergement</h2>
+        <dl>
+          <dt>Service</dt><dd>{hebergeur.service}</dd>
+          <dt>Société</dt><dd>{hebergeur.societe}</dd>
+          <dt>Adresse</dt><dd>{hebergeur.adresse}</dd>
+          <dt>Site</dt><dd><a href={hebergeur.site} target="_blank" rel="noopener noreferrer">{hebergeur.siteAffichage}<span class="sr-only"> (nouvel onglet)</span></a></dd>
+        </dl>
+
+        <h2 id="mediation">3. Médiation de la consommation</h2>
+        <p>
+          Conformément à l'article L.&nbsp;612-1 du code de la consommation, {salon.nom} a désigné comme médiateur de la consommation&nbsp;:
+        </p>
+        <dl>
+          <dt>Médiateur</dt><dd>{mediateur.nom}</dd>
+          <dt>Adresse</dt><dd>{mediateur.adresse}</dd>
+          <dt>Site internet</dt><dd><a href={mediateur.site} target="_blank" rel="noopener noreferrer">{mediateur.siteAffichage}<span class="sr-only"> (nouvel onglet)</span></a></dd>
+          <dt>E-mail</dt><dd><a href={`mailto:${mediateur.email}`}>{mediateur.email}</a></dd>
+          <dt>Téléphone</dt><dd><a href={mediateur.telephone.lien}>{mediateur.telephone.affichage}</a></dd>
+        </dl>
+        <p>
+          En cas de litige de la consommation, vous pouvez le déclarer directement sur la plate-forme {mediateur.nomCourt} à l'adresse{' '}
+          <a href={mediateur.site} target="_blank" rel="noopener noreferrer">{mediateur.siteAffichage}<span class="sr-only"> (nouvel onglet)</span></a>{' '}
+          ou par e-mail à <a href={`mailto:${mediateur.email}`}>{mediateur.email}</a>. La médiation de la consommation est gratuite pour le consommateur.
+        </p>
+        <figure class="mt-8">
+          <Image
+            src={imgMediateur}
+            alt="Affiche officielle du médiateur de la consommation CM2C : coordonnées, plate-forme de déclaration des litiges et QR code."
+            widths={[360, 640, 909]}
+            sizes="(min-width: 640px) 30rem, 90vw"
+            quality={82}
+            loading="lazy"
+            class="block h-auto w-full max-w-[30rem] rounded-[1.5rem] border border-line bg-white shadow-[0_30px_60px_-40px_rgb(58_48_43/0.4)]"
+          />
+          <figcaption class="mt-3 max-w-[30rem] text-sm text-taupe">Affiche officielle du médiateur de la consommation {mediateur.nomCourt}.</figcaption>
+        </figure>
+
+        <h2 id="propriete">4. Propriété intellectuelle et crédits</h2>
+        <p>
+          Les textes et les photographies du salon sont la propriété de {salon.nom}. Les visuels et la vidéo des perruques
+          appartiennent à Any d'Avray. Les logos de l'Institut national du cancer et de l'Assurance Maladie appartiennent à leurs
+          titulaires respectifs. L'affiche du médiateur de la consommation appartient à {mediateur.nomCourt}. Toute reproduction,
+          représentation ou adaptation de tout ou partie de ces éléments est interdite sans autorisation écrite préalable.
+        </p>
+        <ul>
+          <li>Carte du quartier&nbsp;: données © les contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="sr-only"> (nouvel onglet)</span></a>, licence ODbL.</li>
+          <li>Icônes&nbsp;: <a href="https://phosphoricons.com" target="_blank" rel="noopener noreferrer">Phosphor Icons<span class="sr-only"> (nouvel onglet)</span></a>, licence MIT.</li>
+          <li>Polices&nbsp;: Instrument Serif et Albert Sans, licence SIL Open Font License.</li>
+        </ul>
+
+        <h2 id="donnees-personnelles">5. Protection des données personnelles (RGPD)</h2>
+        <h3>5.1 Responsable du traitement</h3>
+        <p>Le responsable du traitement est {editeur.entrepreneur} (nom d'usage {editeur.nomUsage}), entrepreneure individuelle exerçant sous l'enseigne {salon.nom}.</p>
+
+        <h3>5.2 Données collectées et finalité</h3>
+        <p>
+          Le formulaire de contact collecte votre nom, votre adresse e-mail, votre numéro de téléphone si vous choisissez de le
+          renseigner, ainsi que le contenu de votre message. Ces informations servent uniquement à répondre à votre demande et à
+          organiser, le cas échéant, un rendez-vous.
+        </p>
+        <p>
+          Le traitement repose sur l'intérêt légitime du salon à répondre aux demandes reçues et, lorsqu'une prestation est
+          envisagée, sur les mesures précontractuelles demandées par la personne concernée.
+        </p>
+        <p>
+          Les messages sont conservés le temps nécessaire à leur traitement, puis au maximum 12 mois après le dernier échange, sauf
+          obligation légale ou contractuelle imposant une durée différente.
+        </p>
+        <p>
+          Évitez de communiquer des données médicales détaillées ou sensibles dans le formulaire&nbsp;; privilégiez un échange
+          téléphonique si nécessaire.
+        </p>
+
+        <h3>5.3 Prestataires</h3>
+        <ul>
+          <li><strong>GitHub Pages</strong>&nbsp;: hébergement du site.</li>
+          <li>
+            <strong>Formspree</strong>&nbsp;: transmission des messages du formulaire de contact
+            (<a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">politique de confidentialité<span class="sr-only"> (nouvel onglet)</span></a>).
+          </li>
+        </ul>
+        <p>
+          Ces prestataires sont établis aux États-Unis&nbsp;: les données techniques de connexion (adresse IP, navigateur) et les
+          messages envoyés peuvent donc être traités hors de l'Union européenne, selon leurs propres politiques de confidentialité.
+        </p>
+        <p>
+          Les polices de caractères, les icônes et la carte du quartier sont hébergées avec le site&nbsp;: votre visite n'envoie aucune
+          requête à Google Fonts ni à un service de cartographie.
+        </p>
+
+        <h3>5.4 Vos droits</h3>
+        <p>Conformément au RGPD, vous disposez des droits suivants&nbsp;:</p>
+        <ul>
+          <li>droit d'accès à vos données&nbsp;;</li>
+          <li>droit de rectification&nbsp;;</li>
+          <li>droit à l'effacement&nbsp;;</li>
+          <li>droit à la portabilité&nbsp;;</li>
+          <li>droit d'opposition&nbsp;;</li>
+          <li>droit à la limitation du traitement.</li>
+        </ul>
+        <p>Pour exercer ces droits, écrivez à <a href={`mailto:${salon.email}`}>{salon.email}</a>.</p>
+
+        <h3>5.5 Réclamation</h3>
+        <p>
+          Si vous estimez que le traitement de vos données ne respecte pas la réglementation, vous pouvez introduire une réclamation
+          auprès de la CNIL&nbsp;: <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr<span class="sr-only"> (nouvel onglet)</span></a>.
+        </p>
+
+        <h2 id="cookies">6. Cookies</h2>
+        <p>Le site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni traceur publicitaire.</p>
+
+        <h2 id="responsabilite">7. Limitation de responsabilité</h2>
+        <p>
+          Les informations de ce site sont aussi précises que possible. {salon.nom} ne peut toutefois garantir leur exactitude,
+          leur complétude et leur actualité&nbsp;: l'utilisateur les utilise sous sa propre responsabilité.
+        </p>
+
+        <p class="mt-12 text-sm text-taupe">Dernière mise à jour&nbsp;: {derniereMiseAJour}.</p>
+        <p class="mt-6 text-sm text-taupe">
+          Une question sur ces informations&nbsp;? Appelez le salon au{' '}
+          <a href={salon.telephone.lien}>{salon.telephone.affichage}</a> ou écrivez à{' '}
+          <a href={`mailto:${salon.email}`}>{salon.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

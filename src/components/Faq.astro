@@ -1,0 +1,56 @@
+---
+/**
+ * Questions fréquentes : réponses courtes et factuelles, lisibles par les visiteurs
+ * comme par les moteurs de recherche et les agents IA (le schéma FAQPage est généré
+ * depuis les mêmes données dans src/lib/schema.ts).
+ */
+import Icon from './Icon.astro';
+import { salon } from '@/data/salon';
+import type { Question } from '@/data/faq';
+
+interface Props {
+  items: Question[];
+  titre: string;
+  id?: string;
+  /** Fond ivoire profond pour alterner avec la section précédente. */
+  fond?: boolean;
+}
+const { items, titre, id = 'faq', fond = false } = Astro.props;
+const externe = (href: string) => href.startsWith('http');
+---
+<section id={id} class:list={['section scroll-mt-24', fond && 'bg-ivory-deep']} aria-labelledby={`${id}-titre`}>
+  <div class="container-site grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <p data-reveal class="eyebrow">Questions fréquentes</p>
+      <h2 id={`${id}-titre`} data-reveal class="display-2 mt-5">{titre}</h2>
+      <p data-reveal class="mt-5 max-w-sm text-taupe">
+        Une autre question&nbsp;? Le plus simple est d'appeler le salon.
+      </p>
+      <a data-reveal href={salon.telephone.lien} class="btn btn-primary mt-7">
+        <Icon name="phone-light" size="1.15em" />
+        {salon.telephone.affichage}
+      </a>
+    </div>
+
+    <div class="border-t border-line">
+      {
+        items.map((item) => (
+          <div data-reveal class="border-b border-line py-6">
+            <h3 class="font-display text-[1.3rem] leading-snug text-coffee">{item.question}</h3>
+            <p class="mt-2 max-w-2xl text-taupe">{item.reponse}</p>
+            {item.lien && (
+              <a
+                href={item.lien.href}
+                class="link-arrow mt-3 flex w-fit"
+                {...(externe(item.lien.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {item.lien.label} <Icon name="arrow-right-light" size="1.05em" />
+                {externe(item.lien.href) && <span class="sr-only">(nouvel onglet)</span>}
+              </a>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

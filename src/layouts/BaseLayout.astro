@@ -1,0 +1,157 @@
+---
+import '@/styles/fonts.css';
+import '@/styles/global.css';
+
+import serifUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import serifItalicUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import sansUrl from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
+
+import Seo from '@/components/Seo.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import ContactFlottant from '@/components/ContactFlottant.astro';
+import { schemaSalon, schemaWebSite, schemaPersonne } from '@/lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
+  jsonLd?: object[];
+  /** Précharge la photo de héros (LCP) dès le <head>. */
+  preloadImage?: { href: string; srcset?: string; sizes?: string };
+  /** Lien de navigation à marquer comme page courante. */
+  current?: string;
+}
+
+const { jsonLd = [], current, ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f4ec" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifItalicUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
+
+    <Seo {...seo} jsonLd={[schemaSalon(), schemaWebSite(), schemaPersonne(), ...jsonLd]} />
+
+    <!-- Animations : l'état « caché avant révélation » n'existe que si le JS d'animation tourne.
+         Sans JS, avec « réduire les animations » ou si le script échoue, tout reste visible.
+         Sur téléphone/tablette (pointeur non fin), aucun JavaScript d'animation n'est chargé et
+         le contenu reste statique : rapide et sobre. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        d.classList.add('motion');
+        setTimeout(function () {
+          if (!window.__motionReady) d.classList.remove('motion');
+        }, 2500);
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh overflow-x-clip">
+    <a
+      href="#contenu"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-coffee focus:px-5 focus:py-3 focus:text-ivory"
+      >Aller au contenu</a
+    >
+    <!-- Chargement différé des images sous la ligne de flottaison (loading="lazy").
+         Le lazy natif de Chrome commence à télécharger les images situées jusqu'à ~2 écrans en avance :
+         elles consomment la bande passante avant le LCP et provoquent des recalculs de mise en page
+         pendant le chargement. Ici, dès qu'une image native-lazy est analysée, on met src/srcset de côté ;
+         elles ne sont rétablies qu'au premier défilement (ou interaction), et seulement lorsqu'elles
+         approchent de la fenêtre (IntersectionObserver, marge 400 px). Rien n'est ainsi téléchargé
+         pour des sections que l'utilisateur n'a pas encore atteintes.
+         Sans JavaScript ou sans IntersectionObserver, rien n'est modifié : le lazy natif s'applique. -->
+    <script is:inline>
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        var observateur = new IntersectionObserver(
+          function (entrees) {
+            entrees.forEach(function (entree) {
+              if (!entree.isIntersecting) return;
+              var img = entree.target;
+              if (img.dataset.srcset) {
+                img.srcset = img.dataset.srcset;
+                delete img.dataset.srcset;
+              }
+              if (img.dataset.src) {
+                img.src = img.dataset.src;
+                delete img.dataset.src;
+              }
+              observateur.unobserve(img);
+            });
+          },
+          { rootMargin: '400px 0px' }
+        );
+        var enAttente = [];
+        var actif = false;
+        var differer = function (img) {
+          if (img.dataset.differe || img.loading !== 'lazy') return;
+          if (!img.getAttribute('src') && !img.getAttribute('srcset')) return;
+          img.dataset.differe = '1';
+          if (img.getAttribute('srcset')) {
+            img.dataset.srcset = img.getAttribute('srcset');
+            img.removeAttribute('srcset');
+          }
+          if (img.getAttribute('src')) {
+            img.dataset.src = img.getAttribute('src');
+            img.removeAttribute('src');
+          }
+          if (actif) observateur.observe(img);
+          else enAttente.push(img);
+        };
+        var activer = function () {
+          if (actif) return;
+          actif = true;
+          enAttente.splice(0).forEach(function (img) {
+            observateur.observe(img);
+          });
+        };
+        ['scroll', 'wheel', 'touchstart', 'keydown'].forEach(function (evenement) {
+          window.addEventListener(evenement, activer, { passive: true, once: true });
+        });
+        new MutationObserver(function (mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            var ajoutes = mutations[i].addedNodes;
+            for (var j = 0; j < ajoutes.length; j++) {
+              var noeud = ajoutes[j];
+              if (noeud.nodeType !== 1) continue;
+              if (noeud.tagName === 'IMG') differer(noeud);
+              else if (noeud.querySelectorAll) {
+                var imgs = noeud.querySelectorAll('img[loading="lazy"]');
+                for (var k = 0; k < imgs.length; k++) differer(imgs[k]);
+              }
+            }
+          }
+        }).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+    <Header current={current} />
+    <main id="contenu" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <ContactFlottant />
+    <script>
+      import '@/scripts/motion';
+      import '@/scripts/menu';
+    </script>
+  </body>
+</html>

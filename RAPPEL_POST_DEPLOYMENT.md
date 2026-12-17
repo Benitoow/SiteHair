@@ -1,56 +1,33 @@
-# 📋 RAPPEL - Actions Post-Déploiement
+# Rappel après la mise en ligne de la refonte 2027
 
-## ✅ Avant de mettre en ligne
+## Juste après le déploiement
 
-- [x] Utiliser `https://auxptitsoinscoiffure.fr` dans :
-  - [ ] `src/index.html` (meta tags + JSON-LD)
-  - [ ] `src/galerie.html` (meta tags)
-  - [ ] `src/robots.txt` (sitemap URL)
-  - [ ] `src/sitemap.xml` (base URL)
-- [ ] Déployer le site sur l'hébergement
+- [ ] Vérifier https://auxptitsoinscoiffure.fr sur ordinateur et sur téléphone (menu, formulaire, galerie, avant/après).
+- [ ] Envoyer un message de test avec le formulaire et vérifier sa réception sur onco.coiffure@orange.fr.
+- [ ] Dans *Settings → Pages* du dépôt : cocher **Enforce HTTPS**.
+- [ ] Tester le partage d'un lien (WhatsApp, Facebook) : l'image de partage doit s'afficher.
 
-## 🚀 Après la mise en ligne
+## Google Search Console
 
-### Google Search Console
-- [ ] Aller sur https://search.google.com/search-console
-- [ ] Ajouter la propriété du domaine
-- [ ] Soumettre le fichier `sitemap.xml`
-- [ ] Vérifier l'indexation des pages
-- [ ] Attendre 24-48h pour les premiers résultats
+- [ ] Soumettre le sitemap : `https://auxptitsoinscoiffure.fr/sitemap-index.xml`. L'ancienne adresse `/sitemap.xml` reste valide et pointe vers le nouveau.
+- [ ] Demander l'indexation des nouvelles pages `/coiffure.html` et `/protheses-capillaires.html`.
+- [ ] Vérifier dans « Améliorations » que les données structurées (HairSalon, fil d'Ariane) ne remontent pas d'erreur.
 
-### Google My Business
-- [ ] Vérifier la fiche existante (tu es modérateur)
-- [ ] S'assurer que les coordonnées sont correctes :
-  - 28 bis grande rue, 95760 Valmondois
-  - 06.82.68.63.43
-  - onco.coiffure@orange.fr
-- [ ] Ajouter des photos du salon
-- [ ] Ajouter la description complète avec les spécialités
-- [ ] Configurer les horaires : Mar-Sam 10h-19h, Fermé Lun/Dim
-- [ ] Ajouter le lien Facebook
-- [ ] Ajouter le site web (une fois en ligne)
+## Fiche Google (Google Business Profile)
 
-### Suivi & Optimisation
-- [ ] Tester avec Lighthouse (mobile + desktop)
-- [ ] Demander les 5 premiers avis clients
-- [ ] Ajouter les avis sur Google My Business
-- [ ] Surveiller les performances mensuelles
-- [ ] Ajouter progressivement plus de photos réelles
+- [ ] Vérifier les coordonnées : 28 bis grande rue, 95760 Valmondois · 06 82 68 63 43 · onco.coiffure@orange.fr.
+- [ ] Horaires : mardi au samedi 10h–19h, fermé dimanche et lundi.
+- [ ] Mettre à jour les tarifs et retirer toute mention de Nathalie si elle apparaît.
+- [ ] Ajouter le lien du site et des photos récentes.
 
-## 📞 Informations Salon
+## À obtenir auprès de Sandrine
 
-**Aux P'tits Soins Coiffure**
-- 📍 28 bis grande rue, 95760 Valmondois
-- ☎️ 06.82.68.63.43
-- 📧 onco.coiffure@orange.fr
-- 👍 Facebook: https://www.facebook.com/people/Aux-ptits-soins-coiffure/100076858970700/
+- [ ] Prix exact de la couleur homme (31 € ou 34 €).
+- [ ] La prestation onco « Mise à nu… » (60 € en 2026) est-elle maintenue, et à quel prix ?
+- [ ] Libellés « Supplément coloration + 10 cm de racine » et « balayage biton » : confirmer la formulation.
+- [ ] Numéro SIRET, immatriculation RM, code APE et médiateur de la consommation pour les mentions légales.
 
-## 🎯 Spécialités à mettre en avant
-- Salon de coiffure
-- Prothésiste capillaire
-- Onco-coiffure
+## Suivi
 
----
-
-**Créé le:** 21/12/2025
-**Statut:** Site prêt pour production
+- [ ] Lighthouse (mobile et ordinateur) après chaque grosse modification.
+- [ ] Mise à jour annuelle des tarifs : voir le skill `.claude/skills/maj-tarifs`.

@@ -1,0 +1,24 @@
+name = "aux-ptits-soins-rdv"
+main = "worker.mjs"
+compatibility_date = "2026-12-19"
+
+[[ratelimits]]
+name = "RDV_RATE"
+namespace_id = "791201"
+simple = { limit = 5, period = 60 }
+
+[[durable_objects.bindings]]
+name = "RDV_QUOTA"
+class_name = "RdvQuota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RdvQuota"]
+
+[observability]
+enabled = true
+[observability.logs]
+invocation_logs = false
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1

@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import { salon } from '@/data/salon';
+const endpoint = import.meta.env.PUBLIC_RDV_SMS_URL;
+const sitekey = import.meta.env.PUBLIC_RDV_TURNSTILE_SITEKEY;
+const enabled = Boolean(endpoint && sitekey);
+const sms = salon.telephone.lien.replace(/^tel:/, 'sms:');
+---
+<div data-reveal class="self-start rounded-[2rem] border border-linen/15 bg-coffee-deep p-6 sm:p-10">
+  <h3 class="font-display text-[2rem] leading-tight">Demander un rendez-vous</h3>
+  {enabled && (
+    <form data-rdv-url={endpoint} class="mt-6 space-y-5" hidden>
+      <p class="text-sm text-mist">Sandrine reçoit votre demande par SMS et vous rappelle pour convenir d'un créneau.</p>
+      <label class="block">
+        <span class="field-label">Nom et prénom</span>
+        <input class="field" autocomplete="name" name="nom" required maxlength="45" />
+      </label>
+      <label class="block">
+        <span class="field-label">Numéro pour vous rappeler</span>
+        <input class="field" autocomplete="tel" name="telephone" type="tel" required maxlength="22" />
+      </label>
+      <label class="block">
+        <span class="field-label">Moment préféré</span>
+        <select class="field" name="periode">
+          <option value="indifferent">Sans préférence</option>
+          <option value="matin">Le matin</option>
+          <option value="apres-midi">L'après-midi</option>
+        </select>
+      </label>
+      <label class="flex items-start gap-3 text-sm text-mist">
+        <input class="mt-0.5 size-6 flex-none" type="checkbox" name="consentement" required />
+        <span>J'accepte que mes coordonnées servent à répondre à ma demande.</span>
+      </label>
+      <a href="/mentions-legales.html#donnees-personnelles" class="block text-sm text-blush underline">Protection des données</a>
+      <div class="cf-turnstile" data-sitekey={sitekey} data-action="rdv_sms" data-theme="dark" data-size="flexible"></div>
+      <button class="btn btn-light" type="submit">Envoyer ma demande</button>
+      <p data-rdv-status role="status" tabindex="-1" class="text-sm text-mist"></p>
+    </form>
+  )}
+  {enabled && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <p class="mt-5 text-sm text-mist">Pour un contact direct, envoyez un SMS depuis votre téléphone ou appelez le salon.</p>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <a class="btn btn-light" href={sms}>Écrire un SMS</a>
+    <a class="btn btn-light" href={salon.telephone.lien}><Icon name="phone-light" size="1.15em" />Appeler</a>
+  </div>
+</div>
+<script>
+  import '@/scripts/rdv-sms';
+</script>

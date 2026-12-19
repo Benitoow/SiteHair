@@ -42,7 +42,8 @@ export const salon = {
       'https://www.ameli.fr/assure/remboursements/rembourse/medicaments-vaccins-dispositifs-medicaux/remboursement-perruques',
     inca: 'https://www.e-cancer.fr/',
   },
-  formspree: 'https://formspree.io/f/2905266468931239467',
+  // Renseigner une URL Formspree active et vérifiée pour réactiver le formulaire.
+  formspree: null as string | null,
   partenaire: {
     nom: "Any d'Avray",
     url: 'https://www.anydavray.com',

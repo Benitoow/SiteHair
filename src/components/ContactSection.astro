@@ -4,9 +4,10 @@ import Icon from './Icon.astro';
 import VillageMap from './VillageMap.astro';
 import { salon } from '@/data/salon';
 
+const lienRendezVous = `mailto:${salon.email}?subject=${encodeURIComponent("Demande de rendez-vous")}`;
 const coordonnees = [
   { icone: 'phone-light', label: 'Téléphone', valeur: salon.telephone.affichage, href: salon.telephone.lien },
-  { icone: 'envelope-simple-light', label: 'E-mail', valeur: salon.email, href: `mailto:${salon.email}?subject=Demande de rendez-vous` },
+  { icone: 'envelope-simple-light', label: 'E-mail', valeur: salon.email, href: lienRendezVous },
   { icone: 'map-pin-light', label: 'Adresse', valeur: `${salon.adresse.rue}, ${salon.adresse.codePostal} ${salon.adresse.ville}` },
   { icone: 'clock-light', label: 'Horaires', valeur: `${salon.horaires.resume}. ${salon.horaires.fermeture_hebdo}.` },
 ];
@@ -78,6 +79,7 @@ const coordonnees = [
 
       <div data-reveal class="self-start rounded-[2rem] border border-linen/15 bg-coffee-deep p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] sm:p-10">
         <h3 class="font-display text-[2rem] leading-tight">Envoyer un message</h3>
+        {salon.formspree ? <>
         <p class="mt-2 text-mist">Remplissez le formulaire : vous serez recontacté(e) au plus vite.</p>
         <div class="my-8 border-t border-dashed border-linen/15" aria-hidden="true"></div>
 
@@ -148,6 +150,20 @@ const coordonnees = [
             <p data-form-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1" class="text-sm"></p>
           </div>
         </form>
+        </> : <>
+          <p class="mt-2 text-mist">Pour prendre rendez-vous, écrivez-nous à <a href={lienRendezVous} class="text-blush underline underline-offset-2">{salon.email}</a> ou appelez le salon.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={lienRendezVous} class="btn btn-light">
+              <Icon name="envelope-simple-light" size="1.15em" />
+              Écrire un e-mail
+            </a>
+            <a href={salon.telephone.lien} class="btn btn-light">
+              <Icon name="phone-light" size="1.15em" />
+              Appeler le salon
+            </a>
+          </div>
+          <p class="mt-5 text-sm text-mist">Évitez d'indiquer des informations médicales détaillées par e-mail.</p>
+        </>}
       </div>
     </div>
   </div>

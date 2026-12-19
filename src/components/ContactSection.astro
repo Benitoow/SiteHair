@@ -2,6 +2,7 @@
 /** Section contact sombre (inspirée d'un composant 21st.dev) : coordonnées, carte du village, formulaire. */
 import Icon from './Icon.astro';
 import VillageMap from './VillageMap.astro';
+import RendezVousSms from './RendezVousSms.astro';
 import { salon } from '@/data/salon';
 
 const coordonnees = [
@@ -22,7 +23,7 @@ const coordonnees = [
       </span>
       <h2 id="titre-contact" data-reveal class="display-2 mt-6">Prenons <em>rendez&#8209;vous</em></h2>
       <p data-reveal class="lead mx-auto mt-5">
-        Le plus simple est d'appeler le salon. Vous pouvez aussi laisser un message : {salon.coiffeuse} vous recontacte pour
+        Appelez le salon ou envoyez une demande par SMS. {salon.coiffeuse} vous recontacte pour
         convenir d'un rendez-vous.
       </p>
     </div>
@@ -76,83 +77,7 @@ const coordonnees = [
         </div>
       </div>
 
-      <div data-reveal class="self-start rounded-[2rem] border border-linen/15 bg-coffee-deep p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] sm:p-10">
-        <h3 class="font-display text-[2rem] leading-tight">Envoyer un message</h3>
-        <p class="mt-2 text-mist">Remplissez le formulaire : vous serez recontacté(e) au plus vite.</p>
-        <div class="my-8 border-t border-dashed border-linen/15" aria-hidden="true"></div>
-
-        <form action={salon.formspree} method="POST" data-contact-form class="space-y-6">
-          <input type="hidden" name="_subject" value="Nouveau message depuis le site auxptitsoinscoiffure.fr" />
-          <div class="absolute -left-[9999px]" aria-hidden="true">
-            <label for="champ-site">Ne pas remplir ce champ</label>
-            <input id="champ-site" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <p class="text-sm text-mist">Tous les champs sont obligatoires, sauf le téléphone (facultatif).</p>
-
-          <div class="grid gap-6 sm:grid-cols-2">
-            <div data-champ>
-              <label for="nom" class="field-label">Nom et prénom</label>
-              <input id="nom" name="nom" type="text" required autocomplete="name" class="field" placeholder="Marie Dupont" />
-            </div>
-            <div data-champ>
-              <label for="telephone" class="field-label">Téléphone <span class="normal-case tracking-normal">(facultatif)</span></label>
-              <input id="telephone" name="telephone" type="tel" autocomplete="tel" class="field" placeholder="06 12 34 56 78" />
-            </div>
-          </div>
-          <div data-champ>
-            <label for="email" class="field-label">E-mail</label>
-            <input id="email" name="email" type="email" required autocomplete="email" class="field" placeholder="marie@exemple.fr" />
-          </div>
-          <div data-champ>
-            <label for="message" class="field-label">Message</label>
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows="5"
-              class="field"
-              aria-describedby="message-conseil"
-              placeholder="Bonjour, je souhaiterais un rendez-vous pour…"></textarea>
-          </div>
-
-          <div data-champ>
-            <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-mist">
-              <input
-                id="consentement"
-                type="checkbox"
-                name="consentement"
-                value="oui"
-                required
-                class="mt-0.5 size-6 flex-none cursor-pointer accent-mocha-deep"
-              />
-              <span>J'accepte que mes coordonnées servent uniquement à répondre à ma demande.</span>
-            </label>
-            <p class="mt-2 pl-9 text-sm">
-              <a href="/mentions-legales.html#donnees-personnelles" class="inline-block py-1 text-blush underline underline-offset-2 transition-colors hover:text-white">
-                En savoir plus sur la protection des données
-              </a>
-            </p>
-          </div>
-
-          <p id="message-conseil" class="rounded-2xl bg-linen/5 px-4 py-3 text-sm text-mist">
-            <Icon name="info-light" size="1.05em" class="-mt-0.5 mr-1 inline text-blush" />
-            Évitez d'indiquer des informations médicales détaillées : un appel est plus adapté.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-4">
-            <button type="submit" class="btn btn-light">
-              <span data-label>Envoyer le message</span>
-              <Icon name="arrow-right-light" size="1.15em" class="btn-arrow" />
-            </button>
-            <p data-form-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1" class="text-sm"></p>
-          </div>
-        </form>
-      </div>
+      <RendezVousSms />
     </div>
   </div>
 </section>
-
-<script>
-  import '@/scripts/contact-form';
-</script>

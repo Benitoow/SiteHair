@@ -18,7 +18,7 @@ prothèses capillaires médicales. En ligne sur [auxptitsoinscoiffure.fr](https:
 - [Astro](https://astro.build) 7 (site statique), Tailwind CSS 4, TypeScript
 - GSAP + Lenis pour les animations et le défilement doux, React pour les composants interactifs
 - Icônes [Phosphor](https://phosphoricons.com), polices Instrument Serif et Albert Sans auto-hébergées
-- Formspree pour le formulaire, carte du quartier dessinée depuis OpenStreetMap
+- Préparateur de SMS côté navigateur (sans serveur ni e-mail) pour la prise de rendez-vous, carte du quartier dessinée depuis OpenStreetMap
 - Hébergement GitHub Pages, déployé automatiquement à chaque push sur `main`
 
 ## Travailler sur le site

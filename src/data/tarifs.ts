@@ -7,7 +7,7 @@
  *
  * Source : liste imprimée de Sandrine « Tarifs » (trois grilles femme : cheveux courts,
  * mi-longs, longs), complétée par l'ajout manuscrit « Shampoing soin coupe brushing
- * mèches papier » (110 / 130 / 160 €). Tarifs 2027, applicables au 1er janvier 2027.
+ * mèches papiers » (110 / 130 / 160 €). Tarifs 2027, applicables au 1er janvier 2027.
  */
 
 export type TierId = 'courts' | 'mi-longs' | 'longs';
@@ -86,9 +86,9 @@ export const categories: Categorie[] = [
         titre: 'Couleur et technique',
         prestations: [
           { nom: 'Shampoing, soin, coupe, brushing, couleur', prixTiers: F(75, 85, 97), apercu: true },
-          { nom: 'Shampoing, soin, coupe, brushing, couleur INOA', prixTiers: F(83, 95, 105) },
+          { nom: 'Shampoing, soin, coupe, brushing, couleur INOA', prixTiers: F(83, 93, 105) },
           { nom: 'Shampoing, soin, coupe, brushing, balayage', prixTiers: F(85, 95, 120), apercu: true },
-          { nom: 'Shampoing, soin, coupe, brushing, mèches papier', prixTiers: F(110, 130, 160) },
+          { nom: 'Shampoing, soin, coupe, brushing, mèches papiers', prixTiers: F(110, 130, 160) },
           { nom: 'Shampoing, soin, coupe, brushing, mini-vague sans ammoniaque', prixTiers: F(89, 99, 124) },
           { nom: 'Patine', prixTiers: F(20, 25, 35) },
         ],
@@ -116,7 +116,7 @@ export const categories: Categorie[] = [
     groupes: [
       {
         prestations: [
-          { nom: 'Shampoing, coupe, séchage', prix: 29, apercu: true },
+          { nom: 'Shampoing, coupe, séchage', prix: 25, apercu: true },
           { nom: 'Shampoing, coupe couronne', prix: 20 },
           { nom: 'Barbe courte', prix: 15 },
           { nom: 'Barbe longue', prix: 25 },

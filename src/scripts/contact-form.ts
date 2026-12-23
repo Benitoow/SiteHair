@@ -1,8 +1,8 @@
 /**
- * Envoi du formulaire de contact à Formspree sans quitter la page.
- * - Sans JavaScript, le navigateur valide et envoie normalement (action/method du <form>).
- * - Avec JavaScript : erreurs par champ (aria-invalid + message lié), focus sur le premier
- *   champ en défaut, puis focus rendu au message de statut après envoi.
+ * Préparateur de demande de rendez-vous par SMS (sans serveur, sans e-mail, 0 €).
+ * - Aucun envoi automatique n'est simulé : le script valide les champs, compose un SMS
+ *   prêt à être envoyé au salon (lien `sms:` adapté à iOS/Android) et propose la copie
+ *   du texte (solution de repli sur ordinateur ou navigateur intégré) ainsi que l'appel.
  */
 import { salon } from '@/data/salon';
 
@@ -10,38 +10,62 @@ type Champ = HTMLInputElement | HTMLTextAreaElement;
 
 const MESSAGES: Record<string, string> = {
   nom: 'Indiquez votre nom et votre prénom.',
-  email: 'Indiquez une adresse e-mail valide, par exemple marie@exemple.fr.',
-  message: 'Écrivez quelques mots pour que nous puissions vous répondre.',
-  consentement: 'Cochez la case pour accepter que vos coordonnées servent à répondre à votre demande.',
+  message: 'Écrivez quelques mots sur votre demande de rendez-vous.',
 };
 
-const messagePour = (champ: Champ) => {
-  const cle = champ.name;
-  if (champ.type === 'email' && (champ.validity.typeMismatch || champ.validity.valueMissing)) return MESSAGES.email;
-  return MESSAGES[cle] ?? 'Ce champ est nécessaire pour envoyer le message.';
-};
+const messagePour = (champ: Champ) =>
+  MESSAGES[champ.name] ?? 'Ce champ est nécessaire pour préparer le SMS.';
 
 const idErreur = (champ: Champ) => `${champ.id || champ.name}-erreur`;
 
+const estPlateformeApple = () =>
+  /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+const composerSms = (nom: string, creneau: string, message: string) => {
+  const lignes = [`Bonjour ${salon.coiffeuse},`, `Demande de rendez-vous — ${nom}`];
+  if (creneau) lignes.push(`Créneau souhaité\u00A0: ${creneau}`);
+  lignes.push('', message);
+  return lignes.join('\n');
+};
+
+const construireLienSms = (texte: string) => {
+  // iOS/macOS attendent « &body= » après le numéro ; Android attend « ?body= ».
+  const separateur = estPlateformeApple() ? '&' : '?';
+  return `sms:${salon.telephone.international}${separateur}body=${encodeURIComponent(texte)}`;
+};
+
+const copierTexte = async (texte: string) => {
+  if (!navigator.clipboard?.writeText) throw new Error('Presse-papiers indisponible');
+  await navigator.clipboard.writeText(texte);
+};
+
 document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
-  // La validation est prise en main en JS pour annoncer les erreurs dans le style du site.
   form.noValidate = true;
 
+  const conteneur = form.parentElement;
   const statut = form.querySelector<HTMLElement>('[data-form-status]');
-  const bouton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-  const libelle = bouton?.querySelector<HTMLElement>('[data-label]');
-  const libelleInitial = libelle?.textContent ?? 'Envoyer le message';
-  const champs = Array.from(
-    form.querySelectorAll<Champ>('input:not([type="hidden"]):not([tabindex="-1"]), textarea')
-  );
-  // Conserve les descriptions permanentes (ex. conseil sous le message) pour les combiner aux erreurs.
+  const panneau = conteneur?.querySelector<HTMLElement>('[data-sms-panel]') ?? null;
+  const apercu = panneau?.querySelector<HTMLElement>('[data-sms-preview]') ?? null;
+  const lienSms = panneau?.querySelector<HTMLAnchorElement>('[data-sms-link]') ?? null;
+  const boutonCopier = panneau?.querySelector<HTMLButtonElement>('[data-sms-copy]') ?? null;
+  const libelleCopier = boutonCopier?.querySelector<HTMLElement>('[data-copy-label]') ?? null;
+  const statutCopie = panneau?.querySelector<HTMLElement>('[data-copy-status]') ?? null;
+
+  const champNom = form.querySelector<HTMLInputElement>('input[name="nom"]');
+  const champCreneau = form.querySelector<HTMLInputElement>('input[name="creneau"]');
+  const champMessage = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+
+  const champs = Array.from(form.querySelectorAll<Champ>('input:not([type="hidden"]), textarea'));
   const descriptionsBase = new Map<Champ, string[]>(
     champs.map((champ) => [
       champ,
       (champ.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean),
     ])
   );
-  let envoiEnCours = false;
+
+  let dernierTexte = '';
+  let timerCopie = 0;
 
   const afficher = (message: string, ok: boolean) => {
     if (!statut) return;
@@ -55,10 +79,8 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form)
     const p = document.createElement('p');
     p.id = idErreur(champ);
     p.className = 'field-erreur';
-    const ancre =
-      champ.closest<HTMLElement>('[data-champ]') ??
-      (champ.type === 'checkbox' ? champ.closest('label') : champ.parentElement);
-    ancre?.insertAdjacentElement('afterend', p);
+    const ancre = champ.closest<HTMLElement>('[data-champ]') ?? champ.parentElement;
+    ancre?.appendChild(p);
     return p;
   };
 
@@ -78,61 +100,85 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form)
     zone.textContent = messagePour(champ);
   };
 
+  const estValide = (champ: Champ) => {
+    if (champ.required && !champ.value.trim()) return false;
+    return champ.validity.valid;
+  };
+
+  const mettreAJourPanneau = () => {
+    const nom = champNom?.value.trim() ?? '';
+    const creneau = champCreneau?.value.trim() ?? '';
+    const message = champMessage?.value.trim() ?? '';
+    dernierTexte = composerSms(nom, creneau, message);
+    if (apercu) apercu.textContent = dernierTexte;
+    if (lienSms) lienSms.href = construireLienSms(dernierTexte);
+    if (statutCopie) statutCopie.textContent = '';
+    if (libelleCopier) libelleCopier.textContent = 'Copier le message';
+  };
+
   champs.forEach((champ) => {
-    const evenement = champ.type === 'checkbox' ? 'change' : 'input';
-    champ.addEventListener(evenement, () => {
-      if (champ.getAttribute('aria-invalid') === 'true' && champ.validity.valid) signaler(champ, false);
+    champ.addEventListener('input', () => {
+      if (champ.getAttribute('aria-invalid') === 'true' && estValide(champ)) {
+        signaler(champ, false);
+      }
+      if (panneau && !panneau.hidden) {
+        if (champs.every(estValide)) {
+          mettreAJourPanneau();
+        } else {
+          panneau.hidden = true;
+          afficher('', true);
+        }
+      }
     });
   });
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (envoiEnCours) return;
+  boutonCopier?.addEventListener('click', async () => {
+    if (!dernierTexte) return;
+    window.clearTimeout(timerCopie);
+    try {
+      await copierTexte(dernierTexte);
+      if (libelleCopier) libelleCopier.textContent = 'Message copié';
+      if (statutCopie) {
+        statutCopie.textContent = `Message copié\u00A0: collez-le dans un SMS au ${salon.telephone.affichage}.`;
+        statutCopie.className = 'text-sm text-blush';
+      }
+      timerCopie = window.setTimeout(() => {
+        if (libelleCopier) libelleCopier.textContent = 'Copier le message';
+      }, 3000);
+    } catch {
+      if (apercu) {
+        const selection = window.getSelection();
+        const plage = document.createRange();
+        plage.selectNodeContents(apercu);
+        selection?.removeAllRanges();
+        selection?.addRange(plage);
+      }
+      if (statutCopie) {
+        statutCopie.textContent = `Copie automatique refusée\u00A0: le texte est sélectionné ci-dessus, copiez-le puis envoyez-le par SMS au ${salon.telephone.affichage}.`;
+        statutCopie.className = 'text-sm text-alert';
+      }
+    }
+  });
 
-    const enDefaut = champs.filter((champ) => !champ.validity.valid);
-    champs.forEach((champ) => signaler(champ, !champ.validity.valid));
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const enDefaut = champs.filter((champ) => !estValide(champ));
+    champs.forEach((champ) => signaler(champ, !estValide(champ)));
 
     if (enDefaut.length) {
-      afficher('Vérifiez les champs signalés, puis renvoyez le message.', false);
+      if (panneau) panneau.hidden = true;
+      afficher('Vérifiez les champs signalés, puis préparez votre SMS.', false);
       enDefaut[0].focus();
       return;
     }
 
-    // Champ piège rempli = robot : on simule un envoi réussi sans rien transmettre.
-    const piege = form.querySelector<HTMLInputElement>('input[name="_gotcha"]');
-    if (piege?.value) {
-      form.reset();
-      champs.forEach((champ) => signaler(champ, false));
-      afficher('Merci, votre message a bien été envoyé.', true);
-      statut?.focus();
-      return;
-    }
-
-    envoiEnCours = true;
-    // aria-disabled plutôt que disabled : le bouton garde le focus pendant l'envoi.
-    bouton?.setAttribute('aria-disabled', 'true');
-    if (libelle) libelle.textContent = 'Envoi en cours…';
-    form.setAttribute('aria-busy', 'true');
-    afficher('Envoi du message en cours…', true);
-
-    try {
-      const reponse = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      });
-      if (!reponse.ok) throw new Error(String(reponse.status));
-      form.reset();
-      champs.forEach((champ) => signaler(champ, false));
-      afficher('Merci, votre message a bien été envoyé. Vous serez recontacté(e) au plus vite.', true);
-      statut?.focus();
-    } catch {
-      afficher(`L'envoi n'a pas abouti. Appelez directement le salon au ${salon.telephone.affichage}.`, false);
-    } finally {
-      envoiEnCours = false;
-      form.removeAttribute('aria-busy');
-      bouton?.removeAttribute('aria-disabled');
-      if (libelle) libelle.textContent = libelleInitial;
-    }
+    mettreAJourPanneau();
+    if (panneau) panneau.hidden = false;
+    afficher(
+      "Votre SMS est prêt ci-dessous (il n'est pas encore envoyé). Ouvrez votre application SMS ou copiez le message.",
+      true
+    );
+    panneau?.focus();
   });
 });

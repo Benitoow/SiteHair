@@ -46,7 +46,6 @@ export function schemaSalon() {
     name: salon.nom,
     url: `${salon.url}/`,
     telephone: salon.telephone.international,
-    email: salon.email,
     image: [`${salon.url}/og/accueil.jpg`],
     logo: `${salon.url}/icons/icon-512.png`,
     description:

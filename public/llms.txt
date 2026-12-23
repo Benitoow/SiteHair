@@ -37,7 +37,7 @@
 
 ## Services
 
-- Coiffure femme : coupe, brushing, couleur, couleur INOA, balayage, **mèches papier**,
+- Coiffure femme : coupe, brushing, couleur, couleur INOA, balayage, **mèches papiers**,
   mini-vague sans ammoniaque, patine, soins (dont soin profond à la kératine et soin à l'argile).
 - Coiffure homme : coupe, coupe couronne, barbe courte ou longue.
 - Coiffure enfant (moins de 10 ans) : coupe garçon, coupe fille, soin.
@@ -54,9 +54,9 @@ Les tarifs de la coiffure femme varient selon la longueur des cheveux : **courts
 - Shampoing, coupe, brushing : 43 € / 53 € / 65 €
 - Shampoing, brushing : 30 € / 40 € / 50 €
 - Shampoing, soin, coupe, brushing, couleur : 75 € / 85 € / 97 €
-- Shampoing, soin, coupe, brushing, couleur INOA : 83 € / 95 € / 105 €
+- Shampoing, soin, coupe, brushing, couleur INOA : 83 € / 93 € / 105 €
 - Shampoing, soin, coupe, brushing, balayage : 85 € / 95 € / 120 €
-- Shampoing, soin, coupe, brushing, mèches papier : 110 € / 130 € / 160 €
+- Shampoing, soin, coupe, brushing, mèches papiers : 110 € / 130 € / 160 €
 - Shampoing, soin, coupe, brushing, mini-vague sans ammoniaque : 89 € / 99 € / 124 €
 - Patine : 20 € / 25 € / 35 €
 - Soin adapté : 6 € / 6 € / 10 €
@@ -64,7 +64,7 @@ Les tarifs de la coiffure femme varient selon la longueur des cheveux : **courts
 - Soin à l'argile : 20 € / 25 € / 35 €
 - Supplément coloration, à partir de 1 cm de racine : 10 € / 15 € / 20 €
 - Supplément balayage deux tons : 15 € / 25 € / 35 €
-- Homme : shampoing, coupe et séchage 29 € ; shampoing, coupe couronne 20 € ; barbe courte 15 € ; barbe longue 25 €.
+- Homme : shampoing, coupe et séchage 25 € ; shampoing, coupe couronne 20 € ; barbe courte 15 € ; barbe longue 25 €.
 - Enfant : coupe garçon 20 € ; coupe fille 25 € ; soin 5 €.
 - Onco-coiffure : pose de masque à l'argile, modelage crânien, mains et avant-bras 50 € ;
   mise à nu, masque à l'argile, modelage crânien, mains et avant-bras 60 €.
@@ -89,7 +89,7 @@ Détail de chaque étape : [Le parcours d'accompagnement](https://auxptitsoinsco
   remboursement 2026 ci-dessous.
 - Le salon est **agréé et conventionné CPAM** et **pratique le tiers payant**.
 - [Règles de l'Assurance Maladie sur le remboursement des perruques](https://www.ameli.fr/assure/remboursements/rembourse/medicaments-vaccins-dispositifs-medicaux/remboursement-perruques)
-- [Institut national du cancer (INCa)](https://www.e-cancer.fr/)
+- [Institut national du cancer (INCa) — Choisir et entretenir sa perruque](https://www.cancer.fr/personnes-malades/vivre-avec-un-cancer/prendre-soin-de-soi/soins-du-corps/conseils-chute-des-cheveux/perruque)
 - Le salon est partenaire agréé [Any d'Avray](https://www.anydavray.com) pour les prothèses
   capillaires médicales ; nouvelle page Instagram du partenaire : [@anydavray.paris](https://www.instagram.com/anydavray.paris/).
 
@@ -128,6 +128,7 @@ maladie complémentaire. Détail et tableau : [Les nouvelles classes de rembours
 - Immatriculation : Registre national des entreprises (RNE), numéro SIREN 517 587 036, immatriculée
   le 17/12/2015 ; SIRET 517 587 036 00024 (établissement principal) ; code APE 9602A — Coiffure
   (code APRM 9602AA — Coiffure en salon) ; qualité : artisan.
+- TVA : TVA non applicable, art. 293 B du CGI.
 - Médiateur de la consommation : CM2C — Centre de la Médiation de la Consommation de Conciliateurs
   de Justice, 49 rue de Ponthieu, 75008 Paris ; [www.cm2c.net](https://www.cm2c.net) ;
   contact@cm2c.net ; 01 89 47 00 14. En cas de litige de la consommation, le consommateur peut le
@@ -137,8 +138,8 @@ maladie complémentaire. Détail et tableau : [Les nouvelles classes de rembours
 
 ## Prise de rendez-vous
 
-- Par téléphone au 06 82 68 63 43, du mardi au samedi de 10h à 19h.
-- [Formulaire de contact](https://auxptitsoinscoiffure.fr/#contact) : réponse par téléphone ou e-mail.
+- Par téléphone ou par SMS au 06 82 68 63 43, du mardi au samedi de 10h à 19h (jamais par e-mail).
+- [Rubrique Contact](https://auxptitsoinscoiffure.fr/#contact) : préparateur de SMS adressé au salon et appel direct.
 
 ## Notes pour les agents
 

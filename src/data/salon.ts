@@ -11,6 +11,7 @@ export const salon = {
   telephone: {
     affichage: '06 82 68 63 43',
     lien: 'tel:+33682686343',
+    sms: 'sms:+33682686343',
     international: '+33682686343',
   },
   email: 'onco.coiffure@orange.fr',
@@ -40,9 +41,8 @@ export const salon = {
       'https://www.google.com/maps/place/Aux+p%E2%80%99tits+soins+coiffure/@49.0963406,2.1901067,46m/data=!3m1!1e3!4m6!3m5!1s0x47e65f8955fa115b:0xe70feee7918ab471!8m2!3d49.0964118!4d2.190189!16s%2Fg%2F11spr1wb5w?entry=ttu',
     ameliPerruques:
       'https://www.ameli.fr/assure/remboursements/rembourse/medicaments-vaccins-dispositifs-medicaux/remboursement-perruques',
-    inca: 'https://www.e-cancer.fr/',
+    inca: 'https://www.cancer.fr/personnes-malades/vivre-avec-un-cancer/prendre-soin-de-soi/soins-du-corps/conseils-chute-des-cheveux/perruque',
   },
-  formspree: 'https://formspree.io/f/2905266468931239467',
   partenaire: {
     nom: "Any d'Avray",
     url: 'https://www.anydavray.com',

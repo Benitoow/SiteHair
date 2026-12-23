@@ -68,7 +68,7 @@ const annee = new Date().getFullYear();
         <address class="mt-5 space-y-3 text-[0.95rem] not-italic">
           <p class="text-linen/85">{salon.adresse.rue}<br />{salon.adresse.codePostal} {salon.adresse.ville}</p>
           <p><a href={salon.telephone.lien} class="text-linen/85 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">{salon.telephone.affichage}</a></p>
-          <p><a href={`mailto:${salon.email}`} class="break-all text-linen/85 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">{salon.email}</a></p>
+          <p><a href={salon.telephone.sms} class="text-linen/85 underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">Envoyer un SMS</a></p>
         </address>
       </div>
 

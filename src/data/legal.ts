@@ -37,13 +37,11 @@ export const editeur = {
 } as const;
 
 /**
- * Régime de TVA : non renseigné par le RNE, non affiché sur le site (choix de publier sans
- * cette ligne : elle n'est obligatoire que si l'entreprise est assujettie à la TVA).
- * - Assujettie : { libelle: 'Numéro de TVA intracommunautaire : FR…' }
- * - Franchise en base : { libelle: 'TVA non applicable, article 293 B du CGI.' }
- * Tant que `tva` vaut null, aucune ligne TVA n'est affichée dans les mentions légales.
+ * Régime de TVA : franchise en base, confirmée par Sandrine.
  */
-export const tva: { libelle: string } | null = null;
+export const tva: { libelle: string } | null = {
+  libelle: 'TVA non applicable, art. 293 B du CGI',
+};
 
 export const mediateur = {
   nom: 'CM2C — Centre de la Médiation de la Consommation de Conciliateurs de Justice',

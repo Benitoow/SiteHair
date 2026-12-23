@@ -1,12 +1,17 @@
 ---
-/** Section contact sombre (inspirée d'un composant 21st.dev) : coordonnées, carte du village, formulaire. */
+/** Section contact sombre (inspirée d'un composant 21st.dev) : coordonnées, carte du village, préparateur de SMS. */
 import Icon from './Icon.astro';
 import VillageMap from './VillageMap.astro';
 import { salon } from '@/data/salon';
 
 const coordonnees = [
-  { icone: 'phone-light', label: 'Téléphone', valeur: salon.telephone.affichage, href: salon.telephone.lien },
-  { icone: 'envelope-simple-light', label: 'E-mail', valeur: salon.email, href: `mailto:${salon.email}?subject=Demande de rendez-vous` },
+  { icone: 'phone-light', label: 'Téléphone (appel)', valeur: salon.telephone.affichage, href: salon.telephone.lien },
+  {
+    icone: 'chat-circle-text-light',
+    label: 'SMS (rendez-vous)',
+    valeur: `Envoyer un SMS au ${salon.telephone.affichage}`,
+    href: salon.telephone.sms,
+  },
   { icone: 'map-pin-light', label: 'Adresse', valeur: `${salon.adresse.rue}, ${salon.adresse.codePostal} ${salon.adresse.ville}` },
   { icone: 'clock-light', label: 'Horaires', valeur: `${salon.horaires.resume}. ${salon.horaires.fermeture_hebdo}.` },
 ];
@@ -22,8 +27,8 @@ const coordonnees = [
       </span>
       <h2 id="titre-contact" data-reveal class="display-2 mt-6">Prenons <em>rendez&#8209;vous</em></h2>
       <p data-reveal class="lead mx-auto mt-5">
-        Le plus simple est d'appeler le salon. Vous pouvez aussi laisser un message : {salon.coiffeuse} vous recontacte pour
-        convenir d'un rendez-vous.
+        Appelez le salon ou envoyez un SMS au {salon.telephone.affichage}. {salon.coiffeuse} reçoit uniquement les demandes de
+        rendez-vous par téléphone ou par SMS, jamais par e-mail.
       </p>
     </div>
 
@@ -48,10 +53,7 @@ const coordonnees = [
                   {c.href ? (
                     <a
                       href={c.href}
-                      class:list={[
-                        'mt-1 block text-[1.05rem] text-linen underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white',
-                        c.icone === 'envelope-simple-light' && 'break-all',
-                      ]}
+                      class="mt-1 block text-[1.05rem] text-linen underline decoration-linen/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
                     >
                       {c.valeur}
                     </a>
@@ -77,18 +79,14 @@ const coordonnees = [
       </div>
 
       <div data-reveal class="self-start rounded-[2rem] border border-linen/15 bg-coffee-deep p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] sm:p-10">
-        <h3 class="font-display text-[2rem] leading-tight">Envoyer un message</h3>
-        <p class="mt-2 text-mist">Remplissez le formulaire : vous serez recontacté(e) au plus vite.</p>
+        <h3 class="font-display text-[2rem] leading-tight">Demander un rendez&#8209;vous par SMS</h3>
+        <p class="mt-2 text-mist">
+          Préparez votre message ici puis envoyez-le par SMS au {salon.telephone.affichage}. Aucun e-mail n'est envoyé.
+        </p>
         <div class="my-8 border-t border-dashed border-linen/15" aria-hidden="true"></div>
 
-        <form action={salon.formspree} method="POST" data-contact-form class="space-y-6">
-          <input type="hidden" name="_subject" value="Nouveau message depuis le site auxptitsoinscoiffure.fr" />
-          <div class="absolute -left-[9999px]" aria-hidden="true">
-            <label for="champ-site">Ne pas remplir ce champ</label>
-            <input id="champ-site" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <p class="text-sm text-mist">Tous les champs sont obligatoires, sauf le téléphone (facultatif).</p>
+        <form action="#contact" data-contact-form class="space-y-6">
+          <p class="text-sm text-mist">Les champs «&nbsp;Nom et prénom&nbsp;» et «&nbsp;Message&nbsp;» sont obligatoires.</p>
 
           <div class="grid gap-6 sm:grid-cols-2">
             <div data-champ>
@@ -96,13 +94,9 @@ const coordonnees = [
               <input id="nom" name="nom" type="text" required autocomplete="name" class="field" placeholder="Marie Dupont" />
             </div>
             <div data-champ>
-              <label for="telephone" class="field-label">Téléphone <span class="normal-case tracking-normal">(facultatif)</span></label>
-              <input id="telephone" name="telephone" type="tel" autocomplete="tel" class="field" placeholder="06 12 34 56 78" />
+              <label for="creneau" class="field-label">Créneau souhaité <span class="normal-case tracking-normal">(facultatif)</span></label>
+              <input id="creneau" name="creneau" type="text" class="field" placeholder="Ex. mardi après-midi" />
             </div>
-          </div>
-          <div data-champ>
-            <label for="email" class="field-label">E-mail</label>
-            <input id="email" name="email" type="email" required autocomplete="email" class="field" placeholder="marie@exemple.fr" />
           </div>
           <div data-champ>
             <label for="message" class="field-label">Message</label>
@@ -113,41 +107,78 @@ const coordonnees = [
               rows="5"
               class="field"
               aria-describedby="message-conseil"
-              placeholder="Bonjour, je souhaiterais un rendez-vous pour…"></textarea>
-          </div>
-
-          <div data-champ>
-            <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-mist">
-              <input
-                id="consentement"
-                type="checkbox"
-                name="consentement"
-                value="oui"
-                required
-                class="mt-0.5 size-6 flex-none cursor-pointer accent-mocha-deep"
-              />
-              <span>J'accepte que mes coordonnées servent uniquement à répondre à ma demande.</span>
-            </label>
-            <p class="mt-2 pl-9 text-sm">
-              <a href="/mentions-legales.html#donnees-personnelles" class="inline-block py-1 text-blush underline underline-offset-2 transition-colors hover:text-white">
-                En savoir plus sur la protection des données
-              </a>
-            </p>
+              placeholder="Bonjour Sandrine, je souhaiterais un rendez-vous pour…"></textarea>
           </div>
 
           <p id="message-conseil" class="rounded-2xl bg-linen/5 px-4 py-3 text-sm text-mist">
             <Icon name="info-light" size="1.05em" class="-mt-0.5 mr-1 inline text-blush" />
-            Évitez d'indiquer des informations médicales détaillées : un appel est plus adapté.
+            Évitez d'indiquer des informations médicales détaillées&nbsp;: un appel est plus adapté.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4">
+          <div class="flex flex-wrap items-center gap-3">
             <button type="submit" class="btn btn-light">
-              <span data-label>Envoyer le message</span>
+              <Icon name="chat-circle-text-light" size="1.15em" />
+              <span data-label>Préparer le SMS</span>
               <Icon name="arrow-right-light" size="1.15em" class="btn-arrow" />
             </button>
-            <p data-form-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1" class="text-sm"></p>
+            <a href={salon.telephone.lien} class="btn btn-ghost-light">
+              <Icon name="phone-light" size="1.15em" />
+              Appeler
+            </a>
           </div>
+
+          <p data-form-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1" class="text-sm"></p>
+
+          <noscript>
+            <div class="rounded-2xl border border-linen/20 bg-linen/5 p-4 text-sm leading-relaxed text-linen">
+              <p>
+                JavaScript est désactivé&nbsp;: envoyez directement votre SMS au{' '}
+                <a href={salon.telephone.sms} class="underline underline-offset-4 hover:text-white">{salon.telephone.affichage}</a>{' '}
+                ou appelez le{' '}
+                <a href={salon.telephone.lien} class="underline underline-offset-4 hover:text-white">{salon.telephone.affichage}</a>.
+              </p>
+            </div>
+          </noscript>
         </form>
+
+        <div
+          data-sms-panel
+          hidden
+          tabindex="-1"
+          class="mt-6 space-y-4 rounded-[1.5rem] border border-blush/35 bg-coffee-night/80 p-5 sm:p-6"
+        >
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-blush">SMS prêt — non envoyé</p>
+            <p class="mt-2 text-sm leading-relaxed text-mist">
+              Le site ne peut pas envoyer de SMS automatiquement&nbsp;: votre demande n'est donc pas encore transmise.
+              Ouvrez votre application SMS pour l'envoyer à {salon.coiffeuse} au{' '}
+              <strong class="font-semibold text-linen">{salon.telephone.affichage}</strong>, ou copiez le message ci-dessous
+              (pratique sur ordinateur).
+            </p>
+          </div>
+
+          <pre
+            data-sms-preview
+            class="whitespace-pre-wrap break-words rounded-2xl border border-linen/15 bg-linen/5 p-4 font-sans text-sm leading-relaxed text-linen"
+          ></pre>
+
+          <div class="flex flex-wrap gap-3">
+            <a data-sms-link href={salon.telephone.sms} class="btn btn-light btn-sm">
+              <Icon name="chat-circle-text-light" size="1.15em" />
+              Ouvrir l'application SMS
+            </a>
+            <button type="button" data-sms-copy class="btn btn-ghost-light btn-sm">
+              <Icon name="copy-light" size="1.15em" />
+              <span data-copy-label>Copier le message</span>
+            </button>
+            <a href={salon.telephone.lien} class="btn btn-ghost-light btn-sm">
+              <Icon name="phone-light" size="1.15em" />
+              Appeler le {salon.telephone.affichage}
+            </a>
+          </div>
+
+          <p data-copy-status role="status" aria-live="polite" class="text-sm text-blush"></p>
+        </div>
       </div>
     </div>
   </div>

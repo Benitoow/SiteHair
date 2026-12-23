@@ -11,7 +11,7 @@ capillaires médicales. En ligne sur https://auxptitsoinscoiffure.fr, hébergé 
 - **GSAP 3 + ScrollTrigger + Lenis** pour le défilement doux et les animations (`src/lib/smooth-scroll.ts`, `src/scripts/motion.ts`).
 - **Icônes Phosphor** via `@iconify-json/ph` et `src/components/Icon.astro`, insérées en SVG au build.
 - **Polices auto-hébergées** (Fontsource) : Instrument Serif pour les titres, Albert Sans pour le texte.
-- **Formspree** pour le formulaire de contact. Carte du quartier en SVG statique généré depuis OpenStreetMap.
+- **Préparateur de SMS côté navigateur** (`sms:` + copie en secours + appel direct) pour les demandes de rendez-vous (aucun e-mail envoyé, aucun serveur tiers). Carte du quartier en SVG statique généré depuis OpenStreetMap.
 
 ## Commandes
 
@@ -30,7 +30,7 @@ npm run carte     # régénère la carte du quartier depuis OpenStreetMap
 | Besoin | Fichier |
 | --- | --- |
 | Tarifs | `src/data/tarifs.ts` (puis `npm run tarifs`) |
-| Coordonnées, horaires, liens, endpoint Formspree | `src/data/salon.ts` |
+| Coordonnées, horaires, liens (téléphone, SMS, INCa, Ameli) | `src/data/salon.ts` |
 | Informations légales (éditeur, médiateur, hébergeur) | `src/data/legal.ts` |
 | Nouvelles classes de remboursement 2026 (prothèses, sans les codes) | `src/data/remboursement.ts` |
 | Avis clients | `src/data/avis.ts` |
@@ -87,5 +87,5 @@ La parallaxe de la page d'accueil (`src/components/ParallaxSection.astro`) est u
 ## En attente
 
 - Tarifs : `npm run tarifs` (aucun point en attente ; grille femme sur trois longueurs).
-- Mentions légales : identité de l'éditeur (RNE, SIRET, APE) et médiateur CM2C en place dans `src/data/legal.ts`. Régime de TVA non affiché (champ `tva` vide) : ligne à ajouter seulement si Sandrine confirme être assujettie (numéro intracommunautaire) ou souhaite la mention de franchise en base.
+- Mentions légales : identité de l'éditeur (RNE, SIRET, APE), mention de franchise en base de TVA (`TVA non applicable, art. 293 B du CGI`) et médiateur CM2C en place dans `src/data/legal.ts`.
 - GitHub Pages : cocher « Enforce HTTPS » dans les réglages du dépôt.

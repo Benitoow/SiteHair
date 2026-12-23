@@ -14,7 +14,7 @@ export const faqAccueil: Question[] = [
   {
     question: 'Comment prendre rendez-vous au salon ?',
     reponse:
-      "Le plus simple est d'appeler le salon au 06 82 68 63 43, du mardi au samedi de 10h à 19h. Vous pouvez aussi envoyer un message depuis le formulaire : Sandrine vous recontacte pour convenir d'un créneau.",
+      "Le plus simple est d'appeler le salon au 06 82 68 63 43, du mardi au samedi de 10h à 19h. Vous pouvez aussi préparer une demande par SMS depuis la rubrique Contact : Sandrine reçoit les demandes par téléphone ou par SMS (jamais par e-mail).",
     lien: { label: 'Appeler le salon', href: 'tel:+33682686343' },
   },
   {
@@ -30,7 +30,7 @@ export const faqAccueil: Question[] = [
   {
     question: 'Quels sont les tarifs ?',
     reponse:
-      "Les tarifs 2027 sont affichés en détail sur la page Coiffure & tarifs. Pour la coiffure femme, ils varient selon la longueur des cheveux : shampoing, coupe et brushing 43 € (cheveux courts), 53 € (mi-longs), 65 € (longs) ; coupe homme 29 € ; coupe garçon 20 € ; onco-coiffure 50 €. Un devis personnalisé est établi selon la longueur et la technique.",
+      "Les tarifs 2027 sont affichés en détail sur la page Coiffure & tarifs. Pour la coiffure femme, ils varient selon la longueur des cheveux : shampoing, coupe et brushing 43 € (cheveux courts), 53 € (mi-longs), 65 € (longs) ; coupe homme 25 € ; coupe garçon 20 € ; onco-coiffure 50 €. Un devis personnalisé est établi selon la longueur et la technique.",
     lien: { label: 'Voir tous les tarifs', href: '/coiffure.html' },
   },
   {

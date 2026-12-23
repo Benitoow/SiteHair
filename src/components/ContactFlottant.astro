@@ -1,13 +1,11 @@
 ---
 /**
- * Accès rapide permanent à l'appel et à l'e-mail, sur toutes les pages.
+ * Accès rapide permanent à l'appel et au SMS, sur toutes les pages.
  * Rétablit la barre de contact flottante de la version précédente du site :
- * sur téléphone, un appel doit rester à un tap quel que soit l'endroit de la page.
+ * sur téléphone, un appel ou un SMS doit rester à un tap quel que soit l'endroit de la page.
  */
 import Icon from './Icon.astro';
 import { salon } from '@/data/salon';
-
-const sujetEmail = encodeURIComponent('Demande de rendez-vous');
 ---
 <aside
   data-contact-flottant
@@ -15,11 +13,11 @@ const sujetEmail = encodeURIComponent('Demande de rendez-vous');
   class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-2.5 transition-opacity duration-300 print:hidden sm:gap-3"
 >
   <a
-    href={`mailto:${salon.email}?subject=${sujetEmail}`}
+    href={salon.telephone.sms}
     class="grid size-13 place-items-center rounded-full border border-line bg-ivory/95 text-coffee shadow-[0_16px_40px_-18px_rgb(58_48_43/0.55)] backdrop-blur transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-white"
   >
-    <span class="sr-only">Écrire au salon ({salon.email})</span>
-    <Icon name="envelope-simple-light" size="1.4rem" />
+    <span class="sr-only">Envoyer un SMS au salon au {salon.telephone.affichage}</span>
+    <Icon name="chat-circle-text-light" size="1.4rem" />
   </a>
   <a
     href={salon.telephone.lien}
